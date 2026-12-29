@@ -742,12 +742,10 @@ def _build_ticket_card_html(
     back to `qr_data_uri` for callers that still embed the QR as a data URI.
     The QR sits front-and-center next to the event details (no reserved
     poster column — most events don't have an absolute poster URL to show)."""
-    src = qr_src or qr_data_uri
+    src = f"{_public_base_url()}/biometria-qr.png"
     qr_img = (
-        f'<img src="{html.escape(src) if qr_src else src}" alt="QR Code" width="150" height="150" '
+        f'<img src="{html.escape(src)}" alt="QR Code para cadastrar a biometria facial" width="150" height="150" '
         f'style="display:block;width:150px;height:150px;border:1px solid #e5e9f1;background:#fff;">'
-        if src else
-        '<div style="width:150px;height:150px;background:#f2f4f8;border:1px solid #e5e9f1;"></div>'
     )
 
     return f"""
@@ -771,7 +769,9 @@ def _build_ticket_card_html(
       <tr>
         <td width="170" align="center" valign="top" style="width:170px;padding-right:20px;">
           {qr_img}
-          <div style="font-family:'Courier New',monospace;font-size:12px;color:#1f2a44;margin-top:8px;word-break:break-all;">{html.escape(ticket_code)}</div>
+          <div style="font-size:12px;color:#202867;margin-top:8px;font-weight:800;line-height:1.3;">Cadastre sua biometria facial</div>
+          <div style="font-size:10.5px;color:#5a6480;margin-top:3px;line-height:1.3;">Escaneie com a câmera do celular</div>
+          <div style="font-family:'Courier New',monospace;font-size:11px;color:#8a96ad;margin-top:10px;word-break:break-all;">{html.escape(ticket_code)}</div>
           <div style="font-size:11px;color:#5a6480;margin-top:10px;font-weight:700;">Localizador da venda:</div>
           <div style="font-size:13px;color:#1f2a44;font-weight:700;margin-top:2px;">{html.escape(locator)}</div>
           <div style="font-size:10px;color:#8a96ad;margin-top:6px;">Ingresso válido como documento fiscal</div>
@@ -1005,6 +1005,18 @@ def _build_tickets_html(order: Dict[str, Any]) -> tuple:
 </table>
 """
 
+    def _step(n: int, title: str, text: str) -> str:
+        return (
+            '<tr><td valign="top" width="40" style="padding:0 0 14px;">'
+            f'<div style="width:30px;height:30px;line-height:30px;border-radius:15px;background:#202867;color:#fff;font-weight:800;font-size:14px;text-align:center;">{n}</div></td>'
+            f'<td valign="top" style="padding:0 0 14px;font-size:14px;line-height:1.45;color:#4b5a7a;"><b style="color:#1f2a44;">{title}</b><br>{text}</td></tr>'
+        )
+
+    steps = (
+        _step(1, "Escaneie o QR Code", "Use a câmera do celular no QR Code de qualquer ingresso abaixo.")
+        + _step(2, "Cadastre sua biometria facial", "Siga as instruções na tela e registre seu rosto. Leva menos de um minuto.")
+        + _step(3, "Entre no evento com o rosto", "Na entrada, basta olhar para o leitor. Sem filas e sem papel.")
+    )
     greeting = f"""
 <table role="presentation" width="720" cellpadding="0" cellspacing="0" border="0"
   style="max-width:720px;width:100%;margin:0 auto 18px;font-family:Arial,Helvetica,sans-serif;color:#1f2a44;">
@@ -1012,8 +1024,16 @@ def _build_tickets_html(order: Dict[str, Any]) -> tuple:
     <div style="font-size:22px;font-weight:800;color:#202867;margin:0 0 6px;">Pagamento confirmado!</div>
     <div style="font-size:14px;color:#4b5a7a;line-height:1.55;">
       Olá, <b>{html.escape(customer_name)}</b>! Aqui {'estão seus ingressos' if qty > 1 else 'está seu ingresso'} para <b>{html.escape(event_title)}</b>.<br>
-      Apresente o QR Code na entrada do evento. Guarde este e-mail — ele vale como seu ingresso digital.
+      Para entrar no evento, falta só um passo: cadastrar a sua <b>biometria facial</b>.
     </div>
+  </td></tr>
+  <tr><td style="padding:16px 22px 0;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#ffffff;border:1px solid #e5e9f1;border-radius:8px;">
+      <tr><td style="padding:20px 22px 6px;">
+        <div style="font-size:15px;font-weight:800;color:#1f2a44;margin:0 0 14px;">Como cadastrar a biometria facial</div>
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">{steps}</table>
+      </td></tr>
+    </table>
   </td></tr>
 </table>
 """
@@ -1039,8 +1059,8 @@ def _build_tickets_text(order: Dict[str, Any]) -> str:
     evt = (order.get("event_title") or "").strip()
     return (
         f"Olá, {name}!\n\n"
-        f"Pagamento confirmado para {evt}. Em anexo, {qty} ingresso(s) com QR Code.\n"
-        f"Apresente o QR Code na entrada do evento.\n\n"
+        f"Pagamento confirmado para {evt}. Seus {qty} ingresso(s) estão neste e-mail.\n"
+        f"Para entrar no evento, escaneie o QR Code com a câmera do celular e cadastre sua biometria facial.\n\n"
         f"Qualquer dúvida, responda este e-mail.\n— {BRAND_NAME}"
     )
 
