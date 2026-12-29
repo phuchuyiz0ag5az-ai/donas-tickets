@@ -295,6 +295,7 @@ html, body {
 .bd-h-done.show{display:flex}
 #bd-holders-msg{display:none;margin:-6px 0 16px;font-size:13px;font-weight:600;color:#c0392b}
 #bd-holders-msg.show{display:block}
+#confirmCheckout.bd-disabled{opacity:.45;cursor:not-allowed;pointer-events:none;filter:grayscale(.4)}
 @media(max-width:600px){.bd-h-top{flex-direction:column;gap:4px}.bd-h-opts{flex-direction:column}.bd-h-attribute{width:100%}}
 </style>
 <script id="bd-holders-script">
@@ -434,6 +435,8 @@ html, body {
     var holders = loadHolders(tickets.length);
     var ok = tickets.length === 0 || allComplete(holders);
     window.__bdHoldersReady = ok;
+    var cb = document.getElementById('confirmCheckout');
+    if (cb) { cb.classList.toggle('bd-disabled', !ok); if (ok) cb.removeAttribute('aria-disabled'); else cb.setAttribute('aria-disabled','true'); }
     var msg = document.getElementById('bd-holders-msg');
     if (msg) msg.classList.toggle('show', !ok && !!window.__bdHoldersAttempted);
   }
@@ -505,7 +508,7 @@ html, body {
  <div id=stockErrorCard style=display:none>
  
  </div>
- <a id=confirmCheckout class="btn btn-primary btn-block">Confirme a reserva</a>
+ <a id=confirmCheckout class="btn btn-primary btn-block">Finalizar compra</a>
  <a class="btn btn-primary btn-block" id=reload style=display:none>Voltar para a seleção</a>
  </div>
  </div>
