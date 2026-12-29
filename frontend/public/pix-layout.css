@@ -38,10 +38,10 @@ html body .dr-pix-qr .copy-btn.dr-copied { background:var(--bd-green) !important
 
 /* ---------- coluna de informações ---------- */
 html body .dr-pix-info { gap:18px !important; }
-html body .dr-pix-info .deadline-card { order:1; background:var(--bd-ink) !important; border:0 !important; border-radius:20px !important; padding:24px 28px !important; box-shadow:0 14px 30px rgba(20,26,46,.18); }
-html body .dr-pix-info .deadline-card h3 { color:#9fb0d8 !important; font-size:12px !important; letter-spacing:.12em !important; }
-html body .dr-pix-info .deadline-card .date { color:#fff !important; font-size:22px !important; }
-html body .dr-pix-info .countdown-pill { font-size:17px !important; padding:10px 20px !important; box-shadow:none !important; }
+html body .dr-pix-info .deadline-card { order:1; background:#eef4ff !important; border:1px solid #d3e1fb !important; border-left:5px solid var(--bd-blue) !important; border-radius:16px !important; padding:16px 22px !important; box-shadow:none !important; }
+html body .dr-pix-info .deadline-card h3 { color:var(--bd-muted) !important; font-size:11.5px !important; letter-spacing:.12em !important; margin:0 0 4px !important; }
+html body .dr-pix-info .deadline-card .date { color:var(--bd-ink) !important; font-size:18px !important; font-weight:800 !important; }
+html body .dr-pix-info .countdown-pill { font-size:15px !important; padding:8px 16px !important; box-shadow:0 2px 8px rgba(2,77,223,.12) !important; background:#fff !important; color:var(--bd-blue) !important; }
 
 html body .dr-pix-howto { order:2; border:1px solid var(--bd-line) !important; border-radius:20px !important; padding:26px 28px !important; box-shadow:0 8px 24px rgba(20,26,46,.06) !important; }
 html body .dr-pix-howto .howto-title { font-size:18px !important; margin:0 0 16px !important; }
@@ -52,7 +52,8 @@ html body .dr-pix-steps li strong { color:var(--bd-ink); }
 
 html body .dr-ticket-email-card { order:3; background:#eefaf3 !important; border:1px solid #cdeedd !important; border-radius:20px !important; padding:20px 24px !important; align-items:flex-start; }
 html body .dr-ticket-email-card .dr-tec-icon { color:var(--bd-green) !important; }
-html body .dr-ticket-email-card .dr-tec-title { color:#0d6e43 !important; font-size:16px !important; }
+html body .dr-ticket-email-card .dr-tec-title { color:#0d6e43 !important; font-size:17px !important; line-height:1.3; }
+html body .dr-ticket-email-card .dr-tec-text strong { color:#0d6e43; }
 html body .dr-ticket-email-card .dr-tec-text { color:#37604a !important; font-size:14.5px !important; }
 
 /* ---------- detalhes do pedido / pagamento ---------- */
@@ -90,8 +91,8 @@ html body #purchase-details .print_detail button:hover { background:#f4f7fd !imp
   html body .dr-pix-title p { font-size:14px !important; }
   html body .dr-pix-qr { position:static; padding:22px 18px 20px !important; }
   html body .dr-pix-qr > svg:first-child, html body .dr-pix-qr > img { max-width:200px !important; }
-  html body .dr-pix-info .deadline-card { padding:18px 20px !important; }
-  html body .dr-pix-info .deadline-card .date { font-size:17px !important; }
+  html body .dr-pix-info .deadline-card { padding:14px 16px !important; }
+  html body .dr-pix-info .deadline-card .date { font-size:16px !important; }
   html body .dr-pix-howto { padding:20px 18px !important; }
   html body .dr-pix-steps li { font-size:14px !important; }
   html body #purchase-details.footer { grid-template-columns:1fr; gap:16px; padding:0 16px !important; margin-bottom:50px !important; max-width:620px !important; }
