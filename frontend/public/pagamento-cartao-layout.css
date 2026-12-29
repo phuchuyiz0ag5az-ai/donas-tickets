@@ -109,3 +109,44 @@ html body .buy-resume.bd-custom .resume-body { padding:10px 28px 24px !important
 #bd-sum.bd-sum-empty b { font-size:16px; }
 #bd-sum.bd-sum-empty span { font-size:13px; color:var(--bd-muted); max-width:260px; line-height:1.4; }
 #bd-sum.bd-sum-empty a { margin-top:10px; background:var(--bd-blue); color:#fff !important; font-weight:700; font-size:13px; padding:11px 24px; border-radius:30px; text-decoration:none !important; }
+
+/* ---------- celular: versão compacta (Android/iOS) ---------- */
+@media (max-width:767px) {
+  #bd-pc-hero { padding:10px 12px 0; }
+  #bd-pc-hero .bd-steps { margin-bottom:10px; }
+  #bd-pc-hero .bd-steps li::before { flex:0 0 24px; height:24px; font-size:12px; }
+  #bd-pc-hero .bd-steps li.current { font-size:12px; }
+  #bd-pc-hero .bd-steps li.current::before { box-shadow:0 0 0 3px rgba(2,77,223,.15); }
+  #bd-pc-hero .bd-ev { padding:8px 12px 8px 8px; gap:10px; border-radius:12px; box-shadow:0 3px 12px rgba(20,26,46,.06); }
+  #bd-pc-hero .bd-ev img { width:40px; height:50px; border-radius:8px; }
+  #bd-pc-hero .bd-ev-tag { font-size:9.5px; padding:2px 8px; margin-bottom:3px; }
+  #bd-pc-hero .bd-ev h2 { font-size:14.5px; margin:0 0 3px; }
+  #bd-pc-hero .bd-ev ul { font-size:11.5px; gap:1px 10px; }
+  #bd-pc-hero .bd-ev li { gap:5px; }
+  #bd-pc-hero .bd-ev li svg { width:13px; height:13px; }
+  html body .checkout-actions h1 { font-size:17px !important; margin:0 0 3px !important; line-height:1.2 !important; }
+  html body .checkout-actions .bd-sub { font-size:12.5px; margin:0 0 12px; line-height:1.35; }
+  html body ul.checkout-options li.payment_method { padding:12px 14px !important; border-radius:12px !important; }
+  html body ul.checkout-options li.payment_method .option-info h2 { font-size:16px !important; margin:0 0 2px !important; }
+  html body ul.checkout-options li.payment_method .option-info p { font-size:12.5px !important; margin:2px 0 0 !important; line-height:1.35 !important; }
+  .bd-reco { top:-10px; right:14px; font-size:10.5px; padding:3px 9px; }
+  .bd-pix-perks { gap:5px; margin:8px 0 0 !important; }
+  .bd-pix-perks span { font-size:11.5px; padding:4px 9px; gap:4px; }
+  .bd-pix-perks svg { width:12px; height:12px; }
+  .bd-how { padding:12px 14px; margin-top:14px; border-radius:12px; }
+  .bd-how h3 { font-size:14px; margin:0 0 10px; }
+  .bd-how ol { gap:9px; }
+  .bd-how li { gap:10px; font-size:12.5px; line-height:1.3; }
+  .bd-how li::before { flex:0 0 22px; height:22px; font-size:12px; }
+  .bd-how li b { font-size:13px; }
+  .bd-trust { gap:6px; margin-top:10px; }
+  .bd-trust div { padding:8px 12px; gap:10px; font-size:11.5px; border-radius:10px; }
+  .bd-trust b { font-size:12.5px; }
+  .bd-trust svg { width:18px; height:18px; }
+  html body .buy-resume.bd-custom .resume-header { padding:12px 14px 0 !important; }
+  html body .buy-resume.bd-custom .resume-body { padding:8px 14px 14px !important; }
+  #bd-sum .bd-sum-intro { font-size:12px; margin:0 0 8px; }
+  #bd-sum .bd-sum-list li { padding:7px 0; }
+  #bd-sum .bd-sum-total { padding:10px 12px; margin-top:10px; }
+  #bd-sum .bd-sum-total strong { font-size:19px; }
+}
