@@ -1214,9 +1214,11 @@ ITENS PROIBIDOS<br>
     qty = Math.max(0, Math.min(qty, limite));
     row.querySelector('.qtd_ingresso').value = qty;
     var valor = parseFloat(row.getAttribute('data-ingresso-valor')||0);
-    row.setAttribute('data-ingresso-subtotal', qty*valor);
+    var taxa = parseFloat(row.getAttribute('data-ingresso-taxa')||0);
+    var sub = Math.round(qty*(valor+taxa)*100)/100;
+    row.setAttribute('data-ingresso-subtotal', sub);
     var subEl = row.querySelector('.subtotal');
-    if (subEl) subEl.textContent = fmt(qty*valor);
+    if (subEl) subEl.textContent = fmt(sub);
     recalcSector(row.getAttribute('data-ingresso-setor'));
     recalcGrandTotal();
   }
