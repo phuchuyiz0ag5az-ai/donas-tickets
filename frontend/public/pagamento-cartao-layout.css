@@ -82,3 +82,14 @@ html body .buy-resume .resume-total #tickets_qty { background:var(--bd-blue) !im
   .bd-trust svg { margin:0; flex:0 0 auto; }
 }
 @media (max-width:1260px) and (min-width:861px) { #bd-pc-hero { padding:28px 24px 0; } }
+
+/* resumo vazio */
+html body .buy-resume.bd-empty .resume-body > .resume-item,
+html body .buy-resume.bd-empty #summary-delivery,
+html body .buy-resume.bd-empty .resume-footer,
+html body .buy-resume.bd-empty #summary-delivery-conainer { display:none !important; }
+#bd-empty-box { display:flex; flex-direction:column; align-items:center; text-align:center; gap:8px; padding:34px 20px 38px; font-family:Averta,"Helvetica Neue",Helvetica,Arial,sans-serif; }
+#bd-empty-box b { font-size:18px; color:var(--bd-ink); margin-top:6px; }
+#bd-empty-box span { font-size:14px; color:var(--bd-muted); max-width:280px; line-height:1.4; }
+#bd-empty-box a { margin-top:12px; background:var(--bd-blue); color:#fff !important; font-weight:700; font-size:14px; padding:12px 26px; border-radius:30px; text-decoration:none !important; transition:transform .18s ease, box-shadow .18s ease; }
+#bd-empty-box a:hover { transform:translateY(-2px); box-shadow:0 8px 18px rgba(2,77,223,.3); }

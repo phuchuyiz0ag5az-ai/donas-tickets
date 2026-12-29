@@ -186,7 +186,7 @@ html, body {
 #dr-insurance-row{font-size:16px!important}
 }
 </style>
-<link rel="stylesheet" href="/bd-theme.css"><link rel="stylesheet" href="/pagamento-cartao-layout.css?v=3"></head>
+<link rel="stylesheet" href="/bd-theme.css"><link rel="stylesheet" href="/pagamento-cartao-layout.css?v=4"></head>
  <!-- <body class="" id="Event"> -->
  <body class=accesible id=Event style=font-size:14px>
 <a href=#container class=skip-link>Skip to Main Content</a>
@@ -761,5 +761,25 @@ facebook" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA8AAAAcCAYAAAC+lOV
       }
     });
   });
+})();
+</script>
+
+<script id="bd-pc-empty">
+(function(){
+  function check(){
+    var items=[]; try{ var c=JSON.parse(localStorage.getItem('dr_cart')||'null'); items=(c&&c.items)||[]; }catch(e){}
+    var br=document.getElementById('checkoutSummary'); if(!br) return;
+    var has=items.some(function(i){return (i.qty||0)>0;});
+    br.classList.toggle('bd-empty', !has);
+    var box=document.getElementById('bd-empty-box');
+    if(!has && !box){
+      box=document.createElement('div'); box.id='bd-empty-box'; box.setAttribute('data-testid','pc-empty-summary');
+      box.innerHTML='<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#024DDF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v1a2 2 0 0 0 0 4v1a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-1a2 2 0 0 0 0-4z"/><path d="M13 7v10" stroke-dasharray="2 2"/></svg><b>Nenhum ingresso selecionado</b><span>Escolha seus ingressos para ver o resumo da compra aqui.</span><a href="/" target="_top" data-testid="pc-empty-cta">Escolher ingressos</a>';
+      var body=br.querySelector('.resume-body'); if(body) body.appendChild(box);
+    }
+    if(has && box) box.remove();
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){setTimeout(check,50);}); else setTimeout(check,50);
+  window.addEventListener('load',function(){setTimeout(check,300);});
 })();
 </script>
