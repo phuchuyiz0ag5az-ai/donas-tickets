@@ -1,0 +1,26 @@
+{
+  "summary": "Frontend-only test: service fee folded into the per-ticket price across the checkout pages. I set dr_cart in localStorage to the requested cart (2x + 1x INTEIRA, unit 458 + fee 68.7) and opened the static pages through the public URL. pagamento-final, dados, pagamento and pagamento-cartao each show '(R$ 526,70)' on every item line, a R$ 1.053,40 subtotal for the 2x line, R$ 526,70 for the 1x line, and summary-total R$ 1.580,10. No 'Taxa de serviço' text and none of pf-service-fee/service-fee/pc-service-fee/pix-service-fee. pix.html: subtotals R$ 1.053,40 / R$ 526,70, Total and Valor R$ 1.580,10, no fee row. pagamento-final holder cards ticket-holder-card-0..2 each show R$ 526,70. The holder gating still works: #confirmCheckout ('Finalizar compra') keeps bd-disabled after holder-me-0, holder-me-1, holder-other-2 and after filling cpf/name/email, and loses it only after holder-attribute-2 (holder-done-2 shown). No JS page errors. The only console error is the Cloudflare insights beacon being blocked by CSP, which is harmless.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "pix.html order details", "issues": ["Item lines show only the line subtotal ('2 x FLAMENGO ... - INTEIRA  R$ 1.053,40') without the per-ticket '(R$ 526,70)' the other pages show. This was already the case before the change and the math is right. Add the unit+fee label only if consistency is wanted."]}
+    ]
+  },
+  "test_report_links": [],
+  "action_items": [
+    "Optional: show '(R$ 526,70)' per-ticket label in pix.html item lines for consistency",
+    "Optional cleanup: remove the dead serviceFee=0 blocks (pf-service-fee/service-fee/pc-service-fee/pix-service-fee) and the unused 'Taxa de serviço' infoModal_sc markup in dados/pagamento/pagamento-cartao"
+  ],
+  "critical_code_review_comments": [
+    "Every page still has an IIFE with serviceFee hard-coded to 0 plus a guarded insert of the fee row. It never runs, so it is dead code.",
+    "The unit+fee rounding expression is repeated in 5 files; a shared helper would avoid drift."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A", "frontend": "100%"},
+  "seed_data_creation": "Only browser localStorage (dr_cart, dr_user, dr_personal with TEST_ values); no DB data created",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Holder testids are 0-indexed (ticket-holder-card-0, holder-me-0, holder-attribute-2...). pix.html never reaches networkidle (polling), so use wait_until='domcontentloaded'. The CSP console error for static.cloudflareinsights.com is an environment artifact."
+}
