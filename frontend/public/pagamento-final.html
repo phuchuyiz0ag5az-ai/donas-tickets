@@ -300,7 +300,31 @@ html, body {
 #bd-holders-msg{display:none;margin:-6px 0 16px;font-size:13px;font-weight:600;color:#c0392b}
 #bd-holders-msg.show{display:block}
 #confirmCheckout.bd-disabled{opacity:.45;cursor:not-allowed;pointer-events:none;filter:grayscale(.4)}
-@media(max-width:600px){.bd-h-top{flex-direction:column;gap:4px}.bd-h-opts{flex-direction:column}.bd-h-attribute{width:100%}}
+@media(max-width:600px){
+.bd-h-card{margin-bottom:10px;border-radius:8px}
+.bd-h-side{flex:0 0 24px;font-size:9px;letter-spacing:1.5px}
+.bd-h-body{padding:10px 12px}
+.bd-h-top{flex-direction:column;gap:2px;margin-bottom:8px}
+.bd-h-top b{font-size:12.5px;line-height:1.3}
+.bd-h-top .bd-h-price{font-size:12.5px}
+.bd-h-label{font-size:12px;margin-bottom:6px}
+.bd-h-opts{flex-direction:column;gap:6px;flex-wrap:nowrap}
+.bd-h-opt{flex:0 0 auto!important;min-height:0!important;height:auto!important;gap:8px;padding:8px 10px;border-radius:7px;align-items:center}
+.bd-h-opt .bd-ic{width:26px;height:26px}
+.bd-h-opt .bd-ic svg{width:13px;height:13px}
+.bd-h-opt b{font-size:12.5px;line-height:1.25}
+.bd-h-opt p{font-size:11px;margin:1px 0 0;line-height:1.25}
+.bd-h-opt .bd-check{top:-6px;right:-4px;width:18px;height:18px;font-size:10px}
+.bd-h-note{margin-top:8px;padding:7px 10px;font-size:11.5px}
+.bd-h-fields{margin-top:10px;padding-top:10px}
+.bd-h-fields>.bd-h-flabel{font-size:12px;margin-bottom:8px}
+.bd-h-grid{gap:8px}
+.bd-h-field{flex:1 1 100%}
+.bd-h-field input{padding:7px 9px;font-size:13px}
+.bd-h-attribute{width:100%;padding:9px 12px;font-size:12.5px}
+.bd-h-foreign{margin-top:8px;font-size:11.5px}
+#bd-holders-root{margin-bottom:14px}
+}
 </style>
 <script id="bd-holders-script">
 (function(){
