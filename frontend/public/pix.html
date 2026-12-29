@@ -609,7 +609,7 @@ facebook" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA8AAAAcCAYAAAC+lOV
           g.order.forEach(function(day){
             html += '<h5>'+escapeHTML(day)+'</h5>';
             g.days[day].forEach(function(it){
-              var sub=(it.unit||0)*(it.qty||0); totalQty+=(it.qty||0); ticketsTotal+=sub;
+              var uf=Math.round(((it.unit||0)+(it.fee||0))*100)/100; var sub=Math.round(uf*(it.qty||0)*100)/100; totalQty+=(it.qty||0); ticketsTotal+=sub;
               var label=(it.qty||0)+' x '+(it.sector?escapeHTML(it.sector)+' - ':'')+escapeHTML(it.ticket||'');
               html += '<div class="detail_item"><div class="item_detail"><span>'+label+'</span><span>'+fmtBRL(sub)+'</span></div></div>';
             });
@@ -626,7 +626,7 @@ facebook" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA8AAAAcCAYAAAC+lOV
       list.insertAdjacentHTML('beforeend', '<div class="detail_item"><div class="item_detail"><span>Ingresso Seguro</span><span>'+fmtBRL(v)+'</span></div></div>');
     }
     (function(){
-      var serviceFee=0; try { var cR=localStorage.getItem('dr_cart'); if(cR){ var cD=JSON.parse(cR); (cD.items||[]).forEach(function(it){ serviceFee+=(it.fee||0)*(it.qty||0); }); } } catch(e){}
+      var serviceFee=0;
       serviceFee=Math.round(serviceFee*100)/100;
       if (serviceFee>0){ grand+=serviceFee; list.insertAdjacentHTML('beforeend','<div class="detail_item" data-testid="pix-service-fee"><div class="item_detail"><span>Taxa de serviço (15%)</span><span>'+fmtBRL(serviceFee)+'</span></div></div>'); }
     })();

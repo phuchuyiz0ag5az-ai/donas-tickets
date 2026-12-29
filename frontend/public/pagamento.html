@@ -449,9 +449,9 @@ facebook" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA8AAAAcCAYAAAC+lOV
           order.forEach(function(day){
             html += '<h4>' + escapeHTML(day) + '</h4>';
             byDay[day].forEach(function(it){
-              var sub=(it.unit||0)*(it.qty||0); totalQty+=(it.qty||0); ticketsTotal+=sub;
+              var uf=Math.round(((it.unit||0)+(it.fee||0))*100)/100; var sub=Math.round(uf*(it.qty||0)*100)/100; totalQty+=(it.qty||0); ticketsTotal+=sub;
               var label=(it.sector?escapeHTML(it.sector)+' - ':'')+escapeHTML(it.ticket||'');
-              html += '<div class="resume-item-detail" data-testid="pag-item"><div><span class="item-qty">'+(it.qty||0)+' x </span>'+label+' ('+fmtBRL(it.unit||0)+')</div><div class="price">'+fmtBRL(sub)+'</div></div>';
+              html += '<div class="resume-item-detail" data-testid="pag-item"><div><span class="item-qty">'+(it.qty||0)+' x </span>'+label+' ('+fmtBRL(uf)+')</div><div class="price">'+fmtBRL(sub)+'</div></div>';
             });
           });
           container.innerHTML = html;
@@ -477,7 +477,7 @@ facebook" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA8AAAAcCAYAAAC+lOV
     }
     var qty=document.getElementById('tickets_qty'); if (qty) qty.textContent = totalQty;
     var tot=document.getElementById('summary-total'); if (tot) { (function(){
-      var serviceFee=0; try { var cR=localStorage.getItem('dr_cart'); if(cR){ var cD=JSON.parse(cR); (cD.items||[]).forEach(function(it){ serviceFee+=(it.fee||0)*(it.qty||0); }); } } catch(e){}
+      var serviceFee=0;
       serviceFee=Math.round(serviceFee*100)/100;
       var fe=document.getElementById('summary-fees');
       if (serviceFee>0){ grand+=serviceFee; if(fe) fe.insertAdjacentHTML('beforeend','<div class="resume-item-detail" data-testid="service-fee"><div>Taxa de serviço (15%)</div><div class="price">'+fmtBRL(serviceFee)+'</div></div>'); }
