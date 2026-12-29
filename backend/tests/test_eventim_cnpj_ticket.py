@@ -1,10 +1,10 @@
-# Ticket HTML / ticket email shows official Eventim legal name + CNPJ (iteration 8)
+# Ticket HTML / ticket email shows official Bilheteria Digital legal name + CNPJ (iteration 8)
 import os
 import pytest
 import requests
 
 BASE_URL = os.environ.get("REACT_APP_BACKEND_URL").rstrip("/")
-NEW_NAME = "EVENTIM BRASIL SAO PAULO SISTEMAS E SERVICOS DE INGRESSOS LTDA"
+NEW_NAME = "BILHETERIA DIGITAL SAO PAULO SISTEMAS E SERVICOS DE INGRESSOS LTDA"
 NEW_CNPJ = "23.945.623/0001-32"
 OLD = ["Planeta", "11.942.138", "42.789.521"]
 

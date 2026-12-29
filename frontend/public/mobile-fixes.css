@@ -50,7 +50,7 @@ html, body {
   }
 
   /* 2d) /pix: cabeçalho azul com altura fixa cortava a 2ª linha do nome
-         do evento ("Rio Carnaval 2027 — Magia / Sem Fim"). */
+         do evento ("SUPERCOPA REI 2027"). */
   .buy_details .header {
     height: auto !important;
     min-height: var(--account-header-height, 60px);
@@ -99,7 +99,7 @@ html, body {
   }
 
   /* 6b) Barra azul do topo do funil (.order-top): título do evento era
-         cortado em "Rio Carnaval 2027 — ..." (nowrap + max-width 60%).
+         cortado em "SUPERCOPA REI 2027 ..." (nowrap + max-width 60%).
          No celular deixa quebrar em até 2 linhas e a altura se ajustar. */
   .order-top {
     height: auto !important;

@@ -35,18 +35,18 @@ export default function AdminLogin() {
         <div className="flex flex-col items-center gap-3 mb-6">
           <div
             className="w-full rounded-md flex items-center justify-center py-3"
-            style={{ backgroundColor: "var(--tm-blue)" }}
+            style={{ backgroundColor: "#ffffff", border: "1px solid #e6e8ee" }}
             data-testid="admin-login-logo"
           >
             <img
               src="/brand/bilheteria-logo.png"
-              alt="eventim"
+              alt="Bilheteria Digital"
               className="h-7 md:h-8 w-auto select-none"
               draggable={false}
             />
           </div>
           <div className="text-center">
-            <div className="text-[11px] uppercase tracking-[0.2em] text-gray-500">eventim br</div>
+            <div className="text-[11px] uppercase tracking-[0.2em] text-gray-500">bilheteria digital</div>
             <h1 className="font-bold text-[20px]" style={{ color: "rgb(51,51,51)" }}>
               Painel Administrativo
             </h1>

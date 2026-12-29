@@ -4,7 +4,7 @@ export default function Identificacao() {
   return (
     <IframePage
       src="/identificacao.html"
-      title="Identificação Rio Carnaval 2027"
+      title="Identificação Bilheteria Digital"
       testId="identificacao-iframe"
     />
   );

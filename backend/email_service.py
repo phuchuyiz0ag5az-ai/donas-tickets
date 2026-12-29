@@ -1,5 +1,5 @@
 """
-Email service for Donas Rio Carnaval 2027 / Eventinho clone.
+Email service for Bilheteria Digital.
 
 Sends transactional emails through Emergent's managed email integration
 (no Resend account/API key needed on the app side). Called fire-and-forget
@@ -24,7 +24,7 @@ logger = logging.getLogger(__name__)
 EMAIL_BASE_URL = "https://integrations.emergentagent.com"
 # Nome da marca usado no corpo/assunto dos e-mails e como remetente.
 # Deve ser a marca do proprio app (guardrail anti-impersonacao do provedor de e-mail).
-SENDER_DISPLAY_NAME = os.environ.get("EMAIL_FROM_NAME") or "Donas Rock Ingressos"
+SENDER_DISPLAY_NAME = os.environ.get("EMAIL_FROM_NAME") or "Bilheteria Digital"
 BRAND_NAME = SENDER_DISPLAY_NAME
 
 
@@ -609,9 +609,9 @@ import string
 from datetime import datetime, timezone, timedelta
 
 
-RESPONSIBLE_SELLER = "EVENTIM BRASIL SAO PAULO SISTEMAS E SERVICOS DE INGRESSOS LTDA"
+RESPONSIBLE_SELLER = "BILHETERIA DIGITAL"
 RESPONSIBLE_CNPJ = "23.945.623/0001-32"
-PRODUCER_NAME = "EVENTIM BRASIL SAO PAULO SISTEMAS E SERVICOS DE INGRESSOS LTDA"
+PRODUCER_NAME = "BILHETERIA DIGITAL"
 PRODUCER_CNPJ = "23.945.623/0001-32"
 AGE_RATING_LINE = "16 anos desacompanhados. 10 a 15 anos com os pais ou responsáveis."
 AGE_RATING_LABEL = "16 ANOS"
@@ -737,7 +737,7 @@ def _build_ticket_card_html(
     poster_url: str,
     qr_src: Optional[str] = None,
 ) -> str:
-    """Render ONE ticket card as inline HTML table, Eventinho-style.
+    """Render ONE ticket card as inline HTML table, card-style.
     `qr_src` wins when provided (e.g. 'cid:qr_0' for an attached PNG). Falls
     back to `qr_data_uri` for callers that still embed the QR as a data URI.
     The QR sits front-and-center next to the event details (no reserved

@@ -1,4 +1,4 @@
-/* DR Auth Modal — Login + Cadastro overlay (Eventim style) */
+/* DR Auth Modal — Login + Cadastro overlay (Bilheteria Digital style) */
 (function(){
   if (window.__drAuthLoaded) return; window.__drAuthLoaded = true;
 
@@ -20,13 +20,13 @@
       .col-xs-12, .col-xs-6, .col-sm-4, .col-sm-6, .col-sm-8 { padding-left: 12px !important; padding-right: 12px !important; }
 
       /* compre-agora — replace the giant blue "Ingressos" button area with
-         the original Eventinho banner image (Rio Carnaval 2027 Club / Vendas
+         the original original banner image (SUPERCOPA REI 2027 Club / Vendas
          Abertas / Garanta já seu lugar). Banner glued under the header.
          The "Ingressos" button stays below the banner. */
       .main_content.event_13783 [id=eventCover] .hidden-xs { display: none !important; }
       .main_content.event_13783 [id=eventCover] {
         margin: 0 !important; padding: 0 !important;
-        background: url('/rir-images/compre-banner.jpg') center/cover no-repeat;
+        background: url('/supercopa/poster.jpg') center/cover no-repeat;
         aspect-ratio: 16/9;
       }
       .main_content.event_13783 [id=eventCover] > * { display: none !important; }
@@ -44,7 +44,7 @@
       header.header, .body_header { margin-bottom: 0 !important; padding-bottom: 0 !important; }
 
       /* Blue event-name stripe (.event_container .info) — the original
-         template prints the event name twice ("Rio Carnaval 2027" as h1
+         template prints the event name twice ("SUPERCOPA REI 2027" as h1
          AND as a redundant <span> subtitle). Hide the duplicate span on
          mobile to clean up the header. */
       .event_container .info > span,
@@ -62,7 +62,7 @@
       #event_content h1, #event_content h2, .detail-container h1, .detail-container h2 {
         font-size: 17px !important; line-height: 1.25 !important; margin: 14px 12px 10px !important;
       }
-      /* Day cards (Eventinho ships them as <h2 class="show-header"> with
+      /* Day cards (original ships them as <h2 class="show-header"> with
          20px padding and 17px font on mobile — way too tall) */
       .festival-selection .show-header, .show-header {
         padding: 10px 14px !important;
@@ -155,7 +155,7 @@
         min-width: 0 !important;
       }
 
-      /* /checkout (insurance offer) — the original Eventinho page renders
+      /* /checkout (insurance offer) — the original original page renders
          the option cards with very large bold titles that occupy half the
          screen. Compact the typography and tighten the list-group items. */
       .list_group .list-group-item, .list-group .list-group-item,
@@ -482,7 +482,7 @@
       #checkout-resume[data-dr-expanded="1"] .resume-body .cancel-buy { display: inline-block !important; color: #202867 !important; font-size: 13px !important; font-weight: 600 !important; padding: 10px 0 4px; }
       #checkout-resume .resume-footer .cancel-buy { display: none !important; }
       /* Hide the floating accessibility A-/A+ font-size control on mobile.
-         The Eventinho template ships it as <div class="accesibility">
+         The original template ships it as <div class="accesibility">
          (note original typo) with #decreaseFontSize / #increaseFontSize.
          Desktop continues to see the control. */
       .accesibility, .accessibility,
@@ -530,7 +530,7 @@
     cover.setAttribute('tabindex', '0');
     cover.setAttribute('data-testid', 'cta-ingressos-banner');
     cover.addEventListener('click', function(){
-      window.top.location.href = '/event/rio-carnaval';
+      window.top.location.href = '/';
     });
   }
 
@@ -623,18 +623,18 @@
     }
   }
 
-  // Replace the hardcoded "Rio Carnaval 2027" event header (title + logo)
+  // Replace the hardcoded "SUPERCOPA REI 2027" event header (title + logo)
   // on every funnel page (checkout/pagamento/identificacao/dados/pagamento-final/
   // pagamento-cartao/pix) with the event_meta stored in dr_cart. If there is
   // no cart (user opened a funnel URL directly), we still want the whole UI
-  // to say "Rio Carnaval 2027 — Magia Sem Fim" — the Rio Carnaval 2027 template
+  // to say "SUPERCOPA REI 2027" — the SUPERCOPA REI 2027 template
   // text should NEVER leak through. We use a DEFAULT_META as fallback.
   var DEFAULT_META = {
-    slug: 'rio-carnaval-2027',
-    title: 'Rio Carnaval 2027',
-    subtitle: 'Magia Sem Fim',
-    venue: 'Sambódromo da Marquês de Sapucaí',
-    poster: '/rir-images/rio-carnaval-mapa.webp',
+    slug: 'supercopa-rei-2027',
+    title: 'SUPERCOPA REI 2027 I FLAMENGO X PALMEIRAS',
+    subtitle: '',
+    venue: 'Arena Mané Garrincha',
+    poster: '/supercopa/poster.jpg',
   };
 
   function overrideEventHeader(){
@@ -652,7 +652,7 @@
     };
 
     var titleText = meta.title + (meta.subtitle ? ' — ' + meta.subtitle : '');
-    var logoSrc = meta.poster || '/rir-images/rio-carnaval-logo.svg';
+    var logoSrc = meta.poster || '/supercopa/poster.jpg';
 
     // The template renders the event name under .event_container .info or
     // .body_header .info as an <h1>/<h2>. Replace the text. Also swap the
@@ -678,10 +678,10 @@
     });
 
     // Catch-all: any leaf node (no children) whose text matches a
-    // Rock-in-Rio pattern. Replace with the Rio Carnaval title. This covers
-    // odd spots like <h4>Rio Carnaval 2027 - Cidade do Rock</h4> on /pix,
-    // repeated <span>Rio Carnaval 2027</span> on /pagamento-final, etc.
-    var rrPattern = /^\s*Rio Carnaval 2027\s*(2026)?(\s*-.*)?$/i;
+    // Rock-in-Rio pattern. Replace with the SUPERCOPA REI title. This covers
+    // odd spots like <h4>SUPERCOPA REI 2027 - Cidade do Rock</h4> on /pix,
+    // repeated <span>SUPERCOPA REI 2027</span> on /pagamento-final, etc.
+    var rrPattern = /^\s*SUPERCOPA REI 2027\s*(2026)?(\s*-.*)?$/i;
     var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
     var textsToReplace = [];
     var n;
@@ -715,9 +715,9 @@
       img.dataset.drLogoSwapped = '1';
     });
 
-    // The Eventinho template renders the small round event logo as a
+    // The original template renders the small round event logo as a
     // <div class="thumb"> with an inline background-image (base64 JPG of
-    // the Rio Carnaval 2027 logo) — NOT an <img>. We also target .thumb and a
+    // the SUPERCOPA REI 2027 logo) — NOT an <img>. We also target .thumb and a
     // few other CSS-background containers used on checkout/pagamento/pix.
     var bgNodes = document.querySelectorAll(
       '.event_container .thumb, .body_header .thumb, ' +
@@ -735,7 +735,7 @@
       el.style.backgroundRepeat = 'no-repeat';
       el.style.backgroundColor = '#0a0a0a';
       el.style.borderRadius = '6px';
-      // The original .thumb is 42x42 (square). The Rio Carnaval map image
+      // The original .thumb is 42x42 (square). The SUPERCOPA REI map image
       // is landscape (~16:9) so we widen the box to show the image nicely
       // without distortion.
       el.style.width = '96px';
@@ -745,7 +745,7 @@
     });
 
     // Update <title>, meta og:title, meta twitter:title for completeness
-    if (document.title && /Rio Carnaval 2027/i.test(document.title)) {
+    if (document.title && /SUPERCOPA REI 2027/i.test(document.title)) {
       document.title = titleText;
     }
   }
@@ -841,7 +841,7 @@
       '<input type="hidden" id="drSignDocType" value="CPF"/>'+
       '<div class="row"><div><label>Data de nascimento</label><input id="drSignDob" placeholder="DD/MM/AAAA"/></div><div><label>Gênero</label><select id="drSignGender"><option>Selecionar</option><option>Feminino</option><option>Masculino</option><option>Outro</option><option>Prefiro não dizer</option></select></div></div>'+
       '<div class="captcha"><div class="left"><span class="check">✓</span><span>Sucesso!</span></div><span style="opacity:.6;font-size:12px">CLOUDFLARE</span></div>'+
-      '<label class="optin"><input type="checkbox" id="drSignOptin"/><span>Deixe-nos mantê-lo informado sobre o que está por vir – incluindo pré-vendas e ofertas exclusivas – por meios eletrônicos (por exemplo, e-mail, ferramentas de mensageria, redes sociais, etc.). Você sempre pode alterar a forma como entramos em contato com você por meio da sua conta Eventim.</span></label>'+
+      '<label class="optin"><input type="checkbox" id="drSignOptin"/><span>Deixe-nos mantê-lo informado sobre o que está por vir – incluindo pré-vendas e ofertas exclusivas – por meios eletrônicos (por exemplo, e-mail, ferramentas de mensageria, redes sociais, etc.). Você sempre pode alterar a forma como entramos em contato com você por meio da sua conta Bilheteria Digital.</span></label>'+
       '<button class="submit" id="drSignSubmit" data-testid="signup-submit">Cadastre-se</button>'+
     '</div>'+
   '</div>';
@@ -1037,15 +1037,15 @@
       var venues = cart.items.map(function(it){ return it.venue || ''; }).filter(function(v,i,a){return v && a.indexOf(v)===i;});
       var venueLabel = venues.length ? venues.join(' + ') : 'Cidade do Rock';
       var firstWithPoster = cart.items.filter(function(it){ return it.poster; })[0];
-      var eventSlug = (cart.items[0] && cart.items[0].venueSlug) || 'rio-carnaval-2027';
-      if (cart.items.some(function(it){ return it.venueSlug !== eventSlug; })) eventSlug = 'multi-camarote';
+      var eventSlug = (cart.items[0] && cart.items[0].venueSlug) || 'supercopa-rei-2027';
+      if (cart.items.some(function(it){ return it.venueSlug !== eventSlug; })) eventSlug = 'multi-setor';
       var itemEventTitle = (cart.items.filter(function(it){ return it.eventTitle; })[0] || {}).eventTitle;
       var payload = {
         event_slug: eventSlug,
-        event_title: itemEventTitle || 'Rio Carnaval 2027',
-        event_subtitle: itemEventTitle ? '' : 'Magia Sem Fim',
+        event_title: itemEventTitle || 'SUPERCOPA REI 2027 I FLAMENGO X PALMEIRAS',
+        event_subtitle: '',
         venue: venueLabel,
-        poster: (firstWithPoster && firstWithPoster.poster) || '/rir-images/slide-1.jpg',
+        poster: (firstWithPoster && firstWithPoster.poster) || '/supercopa/poster.jpg',
         session_label: sessionLabel,
         sector_name: cart.items.map(function(it){ return (it.venue ? it.venue + ' \u00b7 ' : '') + (it.sector||'')+' - '+(it.ticket||''); }).join(' | '),
         qty: qty,

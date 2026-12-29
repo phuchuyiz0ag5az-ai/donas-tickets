@@ -23,7 +23,7 @@ export default function PagamentoFinal() {
     <>
     <IframePage
       src="/pagamento-final.html"
-      title="Confirmação do pedido - Rio Carnaval 2027"
+      title="Confirmação do pedido - Bilheteria Digital"
       testId="pagamento-final-iframe"
       subtitle="Carregando o resumo do seu pedido"
     />

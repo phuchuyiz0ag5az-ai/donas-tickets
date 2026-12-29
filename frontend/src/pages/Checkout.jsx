@@ -4,7 +4,7 @@ export default function Checkout() {
   return (
     <IframePage
       src="/checkout.html"
-      title="Checkout Rio Carnaval 2027"
+      title="Checkout Bilheteria Digital"
       testId="checkout-iframe"
     />
   );

@@ -25,7 +25,7 @@ PANEL_PASS = "Seinao10@@"
 def test_api_root_message_is_eventim():
     r = requests.get(f"{BASE_URL}/api/")
     assert r.status_code == 200, r.text
-    assert r.json().get("message") == "Eventim Clone API"
+    assert r.json().get("message") == "Bilheteria Digital API"
 
 
 # ---------- Admin login (API) ----------

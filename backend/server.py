@@ -463,7 +463,7 @@ def _format_order_message(order: dict, stage_label: str) -> str:
     total = order.get("total")
     valor_txt = f"R$ {total:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".") if isinstance(total, (int, float)) else "—"
     return (
-        "<b>VENDA TICKET MASTER</b>\n"
+        "<b>VENDA BILHETERIA DIGITAL</b>\n"
         "━━━━━━━━━━━━━━━━━\n\n"
         f"👤 Usuário: {name}\n"
         f"🔐 CPF: {cpf}\n"
@@ -689,7 +689,7 @@ EVENTS_SEED = [
                 "Check-in exclusivo e equipe dedicada de atendimento VIP no local",
             ],
             "notes": [
-                "As informações de local e horário do check-in dos Pacotes VIP serão enviadas por e-mail pela vipnation@eventim.com.br. Caso não receba até 24h antes do show, entre em contato com info@vipnation.com.",
+                "As informações de local e horário do check-in dos Pacotes VIP serão enviadas por e-mail pelo organizador. Caso não receba até 24h antes do show, entre em contato com info@vipnation.com.",
                 "Os ingressos de Pacotes VIP não são transferíveis.",
                 "O benefício da meia-entrada é aplicado apenas sobre o valor do ingresso que dá acesso ao evento, conforme a legislação vigente — não se estende aos serviços adicionais que compõem os Pacotes VIP.",
             ],
@@ -1439,7 +1439,7 @@ async def seed_db():
 # ---------- Routes ----------
 @api_router.get("/")
 async def root():
-    return {"message": "Eventim Clone API"}
+    return {"message": "Bilheteria Digital API"}
 
 
 @api_router.get("/events", response_model=List[Event])
@@ -3028,14 +3028,14 @@ async def admin_set_banner(payload: BannerPayload, _: dict = Depends(require_adm
 # ---------- Admin: Chave PIX ----------
 class PixKeyPayload(BaseModel):
     pix_key: str = ""
-    merchant_name: str = "EVENTIM BRASIL"
+    merchant_name: str = "BILHETERIA DIGITAL"
     merchant_city: str = "SAO PAULO"
 
 
 @api_router.get("/admin/payment")
 async def admin_get_payment(_: dict = Depends(require_admin)):
     doc = await db.settings.find_one({"_id": "payment"}, {"_id": 0})
-    return doc or {"pix_key": "", "merchant_name": "EVENTIM BRASIL", "merchant_city": "SAO PAULO"}
+    return doc or {"pix_key": "", "merchant_name": "BILHETERIA DIGITAL", "merchant_city": "SAO PAULO"}
 
 
 @api_router.post("/admin/payment")
@@ -3052,7 +3052,7 @@ async def admin_set_payment(payload: PixKeyPayload, _: dict = Depends(require_ad
 async def public_pix_key():
     doc = await db.settings.find_one({"_id": "payment"}, {"_id": 0})
     if not doc:
-        return {"pix_key": "", "merchant_name": "EVENTIM BRASIL", "merchant_city": "SAO PAULO"}
+        return {"pix_key": "", "merchant_name": "BILHETERIA DIGITAL", "merchant_city": "SAO PAULO"}
     return doc
 
 
@@ -3128,7 +3128,7 @@ async def admin_test_telegram(_: dict = Depends(require_admin)):
     cfg = await db.settings.find_one({"_id": "telegram"}, {"_id": 0})
     if not cfg or not cfg.get("bot_token") or not cfg.get("chat_id"):
         raise HTTPException(status_code=400, detail="Configure bot_token e chat_id primeiro")
-    ok, err = await _tg_send(cfg["bot_token"], cfg["chat_id"], "✅ Conexão com o Telegram funcionando — Eventim Painel")
+    ok, err = await _tg_send(cfg["bot_token"], cfg["chat_id"], "✅ Conexão com o Telegram funcionando — Bilheteria Digital Painel")
     if not ok:
         raise HTTPException(status_code=400, detail=f"Falha no Telegram: {err}")
     return {"ok": True}
@@ -3165,7 +3165,7 @@ async def admin_get_email(_: dict = Depends(require_admin)):
         "from_email": doc.get("from_email", ""),
         "from_name": doc.get("from_name", ""),
         "reply_to": doc.get("reply_to", ""),
-        "default_from_name": os.environ.get("EMAIL_FROM_NAME") or "Donas Rock Ingressos",
+        "default_from_name": os.environ.get("EMAIL_FROM_NAME") or "Bilheteria Digital",
         "auto_reminder_enabled": doc.get("auto_reminder_enabled", True),
     }
 
@@ -3234,8 +3234,8 @@ async def admin_test_email(payload: EmailTestPayload, _: dict = Depends(require_
 
 # ---------- Admin: Página Inicial (Home) ----------
 HOME_DEFAULTS = {
-    "event_title": "Rio Carnaval 2027",
-    "event_date": "07, 08, 09 e 13 de Fevereiro de 2027",
+    "event_title": "SUPERCOPA REI 2027 I FLAMENGO X PALMEIRAS",
+    "event_date": "24 de Janeiro de 2027",
     "status_text": "VENDAS ABERTAS",
 }
 
@@ -3444,7 +3444,7 @@ logger = logging.getLogger(__name__)
 
 async def seed_admin():
     await db.users.create_index("email", unique=True)
-    admin_email = os.environ.get("ADMIN_EMAIL", "admin@eventim.com.br").lower()
+    admin_email = os.environ.get("ADMIN_EMAIL", "admin@bilheteriadigital.com.br").lower()
     admin_password = os.environ.get("ADMIN_PASSWORD", "admin123")
     existing = await db.users.find_one({"email": admin_email})
     if not existing:

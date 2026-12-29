@@ -210,7 +210,7 @@ class TestOrderFunnel:
 
 class TestRegression:
     def test_only_alanis_site_event(self, admin_client):
-        # After the Eventim rebrand, alanis-morissette is the only site event.
+        # After the Bilheteria Digital rebrand, alanis-morissette is the only site event.
         # rio-carnaval and the-town-card were intentionally removed.
         r = admin_client.get(f"{BASE_URL}/api/admin/site-events")
         slugs = {d["slug"] for d in r.json()}

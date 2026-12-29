@@ -4,7 +4,7 @@ export default function Pagamento() {
   return (
     <IframePage
       src="/pagamento.html"
-      title="Pagamento Rio Carnaval 2027"
+      title="Pagamento Bilheteria Digital"
       testId="pagamento-iframe"
     />
   );

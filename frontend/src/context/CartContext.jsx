@@ -61,7 +61,7 @@ export function CartProvider({ children }) {
   // again), start a clean cart instead of silently folding the old
   // tickets into the next purchase.
   useEffect(() => {
-    const isBrowsingPage = location.pathname.startsWith("/event/alanis-morissette");
+    const isBrowsingPage = location.pathname === "/";
     if (!isBrowsingPage) return;
     let hasFinishedOrder = false;
     try {
