@@ -1,0 +1,25 @@
+{
+  "summary": "Checked home-page visit tracking ('Acessos / Visitantes únicos') with Playwright, using fresh browser contexts, GET /api/admin/stats (total_visits = distinct visitor_id among docs with path in /, /index.html, /home.html) and the db.visits collection. All 4 checks passed. Before: total_visits=4, pageviews=21. (1) A fresh context opening / sent exactly one POST /api/visits, and it came from the top frame, not the home.html iframe. Unique visitors went 4->5 and pageviews 21->22. Reloading in the same context left unique visitors at 5, pageviews went to 23, and the doc's views went to 2. A new tab in the same context kept unique visitors at 5 and created a second doc for the same visitor_id. That is because sessionStorage is per tab, so it is expected. (2) A fresh context opening /home.html directly sent a POST from the home.html frame, and unique visitors went 5->6 with the stored path '/'. A fresh context opening /index.html was redirected by React to / and VisitTracker counted it (6->7). The only console errors were the Cloudflare beacon and challenge scripts being blocked by script-src (third-party, harmless). Loading / does not double-count, because the iframe beacon returns early when window.self !== window.top. (3) Opening /pagamento.html directly or the /pagamento route sent no /api/visits request, and the count did not change. (4) The home page still works both inside the iframe and opened directly: the sector accordion opens, the +/- buttons change the quantity (1 ticket gives total R$ 526,70), and 'Comprar ingressos' goes to /pagamento with the right summary. The dashboard UI card showed the new count. I deleted the 8 visit docs created by this test by their id; 7 original docs remain.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [],
+  "action_items": [
+    "Optional: move the #bd-visit-beacon <script> inside </body> in home.html. It currently comes after </html>. Browsers still run it, but the markup is not valid."
+  ],
+  "critical_code_review_comments": [
+    "home.html: the beacon script sits after </html> (markup is not valid, but it works).",
+    "Visit dedupe uses session_id + path within 30 min, so each new tab in the same browser creates a new visits doc. Unique visitors are still correct because the count uses distinct visitor_id. Only the number of rows grows.",
+    "With the CSP connect-src 'self', the Cloudflare insights and challenge scripts are blocked by script-src. Only third-party scripts are affected."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "seed_data_creation": "None kept. I deleted the 8 visit docs created during the test by their id.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Admin login: POST /api/admin/login {username:'donas', password:'Seinao10@@'} (defaults in server.py; /app/memory/test_credentials.md is missing). To test visits, use browser.new_context() for fresh localStorage. The home iframe frame URL contains 'home.html'. Sector accordion: div.group-header.setor-231426, then .btn-adicionar-carrinho / .btn-remover-carrinho / .qtd_ingresso / #total_geral.",
+  "test_credentials": "/app/memory/test_credentials.md is missing. I used the admin defaults from server.py (donas / Seinao10@@)."
+}
