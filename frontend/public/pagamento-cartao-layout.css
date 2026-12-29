@@ -150,3 +150,15 @@ html body .buy-resume.bd-custom .resume-body { padding:10px 28px 24px !important
   #bd-sum .bd-sum-total { padding:10px 12px; margin-top:10px; }
   #bd-sum .bd-sum-total strong { font-size:19px; }
 }
+
+/* card Pix ainda mais compacto no celular */
+@media (max-width:767px) {
+  html body ul.checkout-options li.payment_method { padding:9px 11px !important; border-width:1.5px !important; border-radius:10px !important; margin-bottom:6px !important; box-shadow:0 4px 14px rgba(2,77,223,.1) !important; }
+  html body ul.checkout-options li.payment_method .option-info h2 { font-size:14px !important; margin:0 0 1px !important; gap:6px; }
+  html body li.payment_method .option-info h2 .dr-pix-logo { width:18px !important; height:18px !important; }
+  html body ul.checkout-options li.payment_method .option-info p { font-size:11.5px !important; line-height:1.3 !important; margin:1px 0 0 !important; }
+  .bd-reco { top:-9px; right:10px; font-size:9.5px; padding:2px 8px; }
+  .bd-pix-perks { gap:4px; margin:6px 0 0 !important; }
+  .bd-pix-perks span { font-size:10.5px; padding:3px 7px; gap:3px; }
+  .bd-pix-perks svg { width:10px; height:10px; }
+}
