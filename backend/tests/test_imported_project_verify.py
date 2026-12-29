@@ -109,7 +109,7 @@ class TestOrderEmail:
             "event_title": "TEST_Rio Carnaval",
             "event_subtitle": "Sambódromo",
             "venue": "Sambódromo",
-            "poster": "https://deploy-local-4--87rqbcdt.preview.emergentagent.com/x.jpg",
+            "poster": "https://teste-envio--9umd05dl.preview.emergentagent.com/x.jpg",
             "session_label": "Dia 1",
             "sector_name": "Camarote",
             "qty": 1,

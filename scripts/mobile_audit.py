@@ -1,7 +1,7 @@
 import asyncio, json, sys, requests
 from playwright.async_api import async_playwright
 
-BASE = "https://deploy-local-4--87rqbcdt.preview.emergentagent.com"
+BASE = "https://teste-envio--9umd05dl.preview.emergentagent.com"
 OUT = "/tmp/mob"
 IOS_UA = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Mobile/15E148 Safari/604.1"
 AND_UA = "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36"
