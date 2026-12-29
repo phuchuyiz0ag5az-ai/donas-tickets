@@ -1014,7 +1014,7 @@ def _build_tickets_html(order: Dict[str, Any]) -> tuple:
 
     steps = (
         _step(1, "Escaneie o QR Code", "Use a câmera do celular no QR Code de qualquer ingresso abaixo.")
-        + _step(2, "Cadastre sua biometria facial", "Siga as instruções na tela e registre seu rosto. Leva menos de um minuto.")
+        + _step(2, "Cadastre sua biometria facial", "Tudo online, sem instalar nenhum aplicativo. Leva menos de 1 minuto: mantenha o rosto centralizado e bem iluminado.")
         + _step(3, "Entre no evento com o rosto", "Na entrada, basta olhar para o leitor. Sem filas e sem papel.")
     )
     greeting = f"""
