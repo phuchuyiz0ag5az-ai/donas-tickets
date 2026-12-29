@@ -11,8 +11,9 @@ Importar repo `donas-eventim-ticket-001` (React + FastAPI + MongoDB) e transform
 - Backend: seed de eventos/labels/slug atualizados para `supercopa-rei-2027`; painel admin (/donaspainel, donas / Seinao10@@) verificado (login, eventos, visitas).
 
 ## Backlog
-- P0: Receber e inserir o mapa do evento (painel "Mapa do Evento" / botão "Ver mapa" – hoje vazio).
+- DONE: mapa do evento inserido (/supercopa/mapa.jpg) no popup e no painel Mapa do Evento.
 - P0: Push inicial para GitHub (usuário pulou a conexão; usar "Save to GitHub" ou conectar).
 - P1: Login do cabeçalho da home (Entrar/Cadastrar) está inerte; integrar ao AuthModal.
 - P1: Ajustes finos mobile do funil (pix/cartão) e imagens do hero em mobile.
 - P2: Compartilhar link ("Copie e compartilhe") funcional.
+- 2026-12: rebrand total (Eventim->Bilheteria Digital), eventos demo antigos removidos, sem desconto PIX.

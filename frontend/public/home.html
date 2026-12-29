@@ -173,7 +173,7 @@
  
  <button class=open-map-popup>Ver mapa do evento</button>
  <div class="popup popup-overlay sf-hidden" id=popupMap>
- <div class=popup-content><span class=close-btn></span><div><p></p><img class=img-responsive></div></div>
+ <div class=popup-content><span class=close-btn></span><div><p></p><img class=img-responsive src=/supercopa/mapa.jpg alt="Mapa do evento"></div></div>
  </div>
  <style>html body content div.div-info-event{padding-bottom:40px}</style>
  </div>
@@ -1121,7 +1121,7 @@ ITENS PROIBIDOS<br>
  </div>
  </a>
  <div class="panel-collapse collapse sf-hidden" id=collapseFour aria-labelledby=headingFour role=tabpanel>
- <div class=panel-body><p></p><img class=img-responsive></div>
+ <div class=panel-body><p></p><img class=img-responsive src=/supercopa/mapa.jpg alt="Mapa do evento"></div>
  </div>
  </div>
  
@@ -1234,7 +1234,7 @@ ITENS PROIBIDOS<br>
 <script></script>
 <script></script><script></script>
 
-<style>.linhaIngressoTr.hide{display:none !important}</style>
+<style>html body #bd-carrinho-container .linhaIngressoTr.hide,.linhaIngressoTr.hide{display:none !important}#collapseFour img,#popupMap img{max-width:100%!important;width:100%;height:auto!important;display:block;margin:0 auto}#collapseFour img{max-width:760px!important}#popupMap .popup-content{position:relative;max-width:min(92vw,820px);max-height:92vh;overflow:auto}#popupMap .close-btn{position:absolute;top:6px;right:10px;width:34px;height:34px;cursor:pointer;z-index:3}#popupMap .close-btn::before{content:"\00d7";display:block;font-size:30px;line-height:34px;text-align:center;color:#222}</style>
 <script>
 (function(){
   function fmt(n){ return Number(n).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}); }
@@ -1307,6 +1307,7 @@ ITENS PROIBIDOS<br>
       });
       return;
     }
+    if (e.target.id === 'popupMap') { e.target.style.display='none'; return; }
     if (mapBtn) { document.getElementById('popupMap').classList.remove('sf-hidden'); document.getElementById('popupMap').style.display='flex'; return; }
     if (mapClose) { document.getElementById('popupMap').style.display='none'; return; }
     if (cronClose) { e.target.closest('.cronometro-container').style.display='none'; return; }
