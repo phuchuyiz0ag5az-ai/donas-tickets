@@ -17,7 +17,7 @@ html body main#container { background:linear-gradient(180deg,#eaf0fb 0,#f3f6fc 3
 #bd-pc-hero .bd-steps li.current::before { background:var(--bd-blue); border-color:var(--bd-blue); color:#fff; box-shadow:0 0 0 5px rgba(2,77,223,.15); }
 
 #bd-pc-hero .bd-ev { width:100%; box-sizing:border-box; display:flex; align-items:center; gap:20px; background:#fff; border-radius:18px; padding:14px 22px 14px 14px; box-shadow:0 6px 24px rgba(20,26,46,.07); border:1px solid var(--bd-line); }
-#bd-pc-hero .bd-ev img { width:92px; height:92px; object-fit:cover; border-radius:12px; flex:0 0 auto; background:#141A2E; }
+#bd-pc-hero .bd-ev img { width:75px; height:92px; max-width:none; object-fit:cover; border-radius:12px; flex:0 0 auto; background:#141A2E; }
 #bd-pc-hero .bd-ev-tag { display:inline-block; background:rgba(2,77,223,.1); color:var(--bd-blue); font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; padding:4px 10px; border-radius:20px; margin-bottom:6px; }
 #bd-pc-hero .bd-ev h2 { margin:0 0 6px; font-size:22px; line-height:1.15; color:var(--bd-ink); font-weight:800; }
 #bd-pc-hero .bd-ev ul { list-style:none; display:flex; flex-wrap:wrap; gap:6px 22px; margin:0; padding:0; color:var(--bd-muted); font-size:14px; }
@@ -70,7 +70,7 @@ html body .buy-resume .resume-total #tickets_qty { background:var(--bd-blue) !im
   #bd-pc-hero .bd-steps li.current { font-size:13px; gap:8px; flex:2 1 0; }
   #bd-pc-hero .bd-steps li::after { margin:0 8px; }
   #bd-pc-hero .bd-ev { padding:10px 14px 10px 10px; gap:14px; border-radius:14px; }
-  #bd-pc-hero .bd-ev img { width:64px; height:64px; }
+  #bd-pc-hero .bd-ev img { width:52px; height:64px; }
   #bd-pc-hero .bd-ev h2 { font-size:17px; }
   #bd-pc-hero .bd-ev ul { font-size:12.5px; gap:2px 14px; }
   html body .checkout-actions h1 { font-size:21px !important; }
