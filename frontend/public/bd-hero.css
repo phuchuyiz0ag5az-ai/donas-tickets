@@ -1,0 +1,38 @@
+/* pagamento-cartao — layout Bilheteria Digital (somente visual) */
+:root { --bd-blue:#024DDF; --bd-ink:#141A2E; --bd-muted:#5a6480; --bd-line:#e3e8f2; --bd-green:#12945a; }
+
+html body main#container { background:linear-gradient(180deg,#eaf0fb 0,#f3f6fc 340px,#f3f6fc 100%) !important; }
+
+/* ---------- HERO: etapas + evento ---------- */
+#bd-pc-hero { width:100%; box-sizing:border-box; max-width:1200px; margin:0 auto; padding:28px 0 0; font-family:Averta,"Helvetica Neue",Helvetica,Arial,sans-serif; }
+#bd-pc-hero .bd-steps { list-style:none; display:flex; align-items:center; gap:0; margin:0 0 22px; padding:0; counter-reset:bdstep; }
+#bd-pc-hero .bd-steps li { flex:1 1 0; display:flex; align-items:center; gap:10px; font-size:14px; font-weight:600; color:#8a93ab; position:relative; counter-increment:bdstep; white-space:nowrap; }
+#bd-pc-hero .bd-steps li::before { content:counter(bdstep); flex:0 0 28px; height:28px; border-radius:50%; background:#fff; border:2px solid #cfd6e6; color:#8a93ab; display:inline-flex; align-items:center; justify-content:center; font-size:13px; font-weight:700; }
+#bd-pc-hero .bd-steps li::after { content:""; flex:1 1 auto; height:2px; background:#cfd6e6; margin:0 12px; border-radius:2px; }
+#bd-pc-hero .bd-steps li:last-child::after { display:none; }
+#bd-pc-hero .bd-steps li.done { color:var(--bd-ink); }
+#bd-pc-hero .bd-steps li.done::before { content:"✓"; background:var(--bd-green); border-color:var(--bd-green); color:#fff; }
+#bd-pc-hero .bd-steps li.done::after { background:var(--bd-green); }
+#bd-pc-hero .bd-steps li.current { color:var(--bd-blue); }
+#bd-pc-hero .bd-steps li.current::before { background:var(--bd-blue); border-color:var(--bd-blue); color:#fff; box-shadow:0 0 0 5px rgba(2,77,223,.15); }
+
+#bd-pc-hero .bd-ev { width:100%; box-sizing:border-box; display:flex; align-items:center; gap:20px; background:#fff; border-radius:18px; padding:14px 22px 14px 14px; box-shadow:0 6px 24px rgba(20,26,46,.07); border:1px solid var(--bd-line); }
+#bd-pc-hero .bd-ev img { width:92px; height:92px; object-fit:cover; border-radius:12px; flex:0 0 auto; background:#141A2E; }
+#bd-pc-hero .bd-ev-tag { display:inline-block; background:rgba(2,77,223,.1); color:var(--bd-blue); font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; padding:4px 10px; border-radius:20px; margin-bottom:6px; }
+#bd-pc-hero .bd-ev h2 { margin:0 0 6px; font-size:22px; line-height:1.15; color:var(--bd-ink); font-weight:800; }
+#bd-pc-hero .bd-ev ul { list-style:none; display:flex; flex-wrap:wrap; gap:6px 22px; margin:0; padding:0; color:var(--bd-muted); font-size:14px; }
+#bd-pc-hero .bd-ev li { display:inline-flex; align-items:center; gap:7px; }
+#bd-pc-hero .bd-ev li svg { flex:0 0 auto; }
+
+@media (max-width:860px) {
+  #bd-pc-hero { padding:16px 14px 0; }
+  #bd-pc-hero .bd-steps { margin-bottom:14px; }
+  #bd-pc-hero .bd-steps li { font-size:0; gap:0; }
+  #bd-pc-hero .bd-steps li.current { font-size:13px; gap:8px; flex:2 1 0; }
+  #bd-pc-hero .bd-steps li::after { margin:0 8px; }
+  #bd-pc-hero .bd-ev { padding:10px 14px 10px 10px; gap:14px; border-radius:14px; }
+  #bd-pc-hero .bd-ev img { width:64px; height:64px; }
+  #bd-pc-hero .bd-ev h2 { font-size:17px; }
+  #bd-pc-hero .bd-ev ul { font-size:12.5px; gap:2px 14px; }
+}
+@media (max-width:1260px) and (min-width:861px) { #bd-pc-hero { padding:28px 24px 0; } }
