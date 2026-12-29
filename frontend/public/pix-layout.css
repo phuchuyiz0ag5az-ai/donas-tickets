@@ -1,0 +1,100 @@
+/* pix — layout Bilheteria Digital (somente visual) */
+:root { --bd-blue:#024DDF; --bd-ink:#141A2E; --bd-muted:#5a6480; --bd-line:#e3e8f2; --bd-green:#12945a; }
+html body { background:#f3f6fc !important; }
+
+/* ---------- status + grade principal ---------- */
+html body .dr-pix-wrap {
+  max-width:1200px !important; width:100%; box-sizing:border-box;
+  padding:34px 0 26px !important; gap:22px 28px !important;
+  grid-template-columns:380px minmax(0,1fr) !important; align-items:start !important;
+  font-family:Averta,"Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+html body .dr-pix-title { text-align:left !important; margin:0 0 4px !important; padding:0 !important; }
+html body .dr-pix-title h2 {
+  display:flex !important; align-items:center; gap:12px; justify-content:flex-start;
+  font-size:28px !important; font-weight:800 !important; margin:0 0 8px !important; letter-spacing:0 !important;
+}
+html body .dr-pix-title h2::before {
+  content:""; flex:0 0 12px; width:12px; height:12px; border-radius:50%; background:currentColor;
+  box-shadow:0 0 0 0 currentColor; animation:bdPulse 1.8s ease-out infinite;
+}
+@keyframes bdPulse { 0% { box-shadow:0 0 0 0 rgba(2,77,223,.45); } 70% { box-shadow:0 0 0 12px rgba(2,77,223,0); } 100% { box-shadow:0 0 0 0 rgba(2,77,223,0); } }
+html body .dr-pix-title p { text-align:left !important; margin:0 !important; max-width:720px !important; font-size:16px !important; color:var(--bd-muted) !important; }
+
+/* ---------- cartão do QR Code ---------- */
+html body .dr-pix-qr {
+  position:sticky; top:84px; background:#fff !important; border:1px solid var(--bd-line) !important; border-radius:22px !important;
+  padding:30px 26px 26px !important; box-shadow:0 14px 34px rgba(20,26,46,.08) !important;
+}
+html body .dr-pix-qr > svg:first-child, html body .dr-pix-qr > img { max-width:236px !important; padding:12px; background:#fff; border:1px solid var(--bd-line); border-radius:16px; box-sizing:content-box; }
+html body .dr-pix-qr .qr-caption { margin:18px 0 4px !important; font-size:12px !important; color:var(--bd-blue) !important; letter-spacing:.12em !important; font-weight:800 !important; }
+html body .dr-pix-qr .qr-hint { font-size:15px !important; color:var(--bd-muted) !important; margin:0 0 18px !important; }
+html body .dr-pix-qr .copy-btn {
+  width:100%; justify-content:center; height:52px; font-size:16px !important; font-weight:800 !important; border-radius:14px !important;
+  background:var(--bd-blue) !important; color:#fff !important; box-shadow:0 10px 22px rgba(2,77,223,.28); transition:transform .18s ease, box-shadow .18s ease, background-color .18s ease;
+}
+html body .dr-pix-qr .copy-btn:hover { background:#0140b8 !important; transform:translateY(-2px); box-shadow:0 14px 26px rgba(2,77,223,.34); }
+html body .dr-pix-qr .copy-btn.dr-copied { background:var(--bd-green) !important; box-shadow:0 10px 22px rgba(18,148,90,.3); }
+
+/* ---------- coluna de informações ---------- */
+html body .dr-pix-info { gap:18px !important; }
+html body .dr-pix-info .deadline-card { order:1; background:var(--bd-ink) !important; border:0 !important; border-radius:20px !important; padding:24px 28px !important; box-shadow:0 14px 30px rgba(20,26,46,.18); }
+html body .dr-pix-info .deadline-card h3 { color:#9fb0d8 !important; font-size:12px !important; letter-spacing:.12em !important; }
+html body .dr-pix-info .deadline-card .date { color:#fff !important; font-size:22px !important; }
+html body .dr-pix-info .countdown-pill { font-size:17px !important; padding:10px 20px !important; box-shadow:none !important; }
+
+html body .dr-pix-howto { order:2; border:1px solid var(--bd-line) !important; border-radius:20px !important; padding:26px 28px !important; box-shadow:0 8px 24px rgba(20,26,46,.06) !important; }
+html body .dr-pix-howto .howto-title { font-size:18px !important; margin:0 0 16px !important; }
+html body .dr-pix-steps { display:grid; gap:14px; }
+html body .dr-pix-steps li { align-items:center; font-size:15.5px !important; color:var(--bd-muted); }
+html body .dr-pix-steps li .num { background:var(--bd-blue) !important; color:#fff !important; width:30px !important; height:30px !important; flex:0 0 30px; border-radius:50% !important; font-size:14px !important; font-weight:800; justify-content:center; align-items:center; }
+html body .dr-pix-steps li strong { color:var(--bd-ink); }
+
+html body .dr-ticket-email-card { order:3; background:#eefaf3 !important; border:1px solid #cdeedd !important; border-radius:20px !important; padding:20px 24px !important; align-items:flex-start; }
+html body .dr-ticket-email-card .dr-tec-icon { color:var(--bd-green) !important; }
+html body .dr-ticket-email-card .dr-tec-title { color:#0d6e43 !important; font-size:16px !important; }
+html body .dr-ticket-email-card .dr-tec-text { color:#37604a !important; font-size:14.5px !important; }
+
+/* ---------- detalhes do pedido / pagamento ---------- */
+html body #purchase-details.footer {
+  display:grid !important; grid-template-columns:1.25fr 1fr; gap:28px; align-items:start;
+  max-width:1200px !important; width:100% !important; box-sizing:border-box; margin:6px auto 70px !important; padding:0 !important;
+  background:transparent !important; border:0 !important; font-family:Averta,"Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+html body #purchase-details .details {
+  float:none !important; width:auto !important; margin:0 !important; box-sizing:border-box;
+  background:#fff !important; border:1px solid var(--bd-line); border-radius:20px; padding:26px 28px 22px !important; box-shadow:0 8px 24px rgba(20,26,46,.06);
+}
+html body #purchase-details .details h3 { font-size:12px !important; font-weight:800 !important; letter-spacing:.1em; text-transform:uppercase; color:var(--bd-muted) !important; margin:0 0 6px !important; }
+html body #purchase-details .details h3 span { color:var(--bd-blue); }
+html body #purchase-details .details h4 { font-size:14px !important; color:var(--bd-muted) !important; margin:0 0 12px !important; font-weight:600 !important; text-transform:capitalize; }
+html body #dr-items-list .dr-event-name { display:none !important; }
+html body #dr-items-list h5 { display:inline-block; background:rgba(2,77,223,.08); color:var(--bd-blue) !important; font-size:14px !important; border-radius:20px; padding:6px 14px; margin:12px 0 6px !important; }
+html body #dr-items-list .detail_item { padding:12px 0 !important; border-bottom:1px dashed var(--bd-line); }
+html body #dr-items-list .item_detail span:first-child { font-size:15px !important; font-weight:600 !important; color:var(--bd-ink); }
+html body #dr-items-list .item_detail span:last-child { font-size:15px !important; font-weight:800; color:var(--bd-ink); white-space:nowrap; }
+html body #purchase-details .detail { display:flex; justify-content:space-between; gap:16px; padding:12px 0 !important; border-bottom:1px dashed var(--bd-line) !important; font-size:15px; color:var(--bd-muted); }
+html body #purchase-details .detail .value, html body #purchase-details .detail #dr-pay-date, html body #purchase-details .detail #dr-pay-value { color:var(--bd-ink); font-weight:700; }
+html body #purchase-details .total.detail { background:#f4f7fd; border:0 !important; border-radius:14px; padding:16px 18px !important; margin-top:14px; align-items:center; }
+html body #purchase-details .total.detail span:first-child { font-weight:700; color:var(--bd-muted); }
+html body #purchase-details .total.detail strong { font-size:24px; color:var(--bd-blue); font-weight:800; }
+html body #purchase-details .PENDING-color { display:inline-block; background:#fff4d6; color:#9a6a00 !important; font-size:13px; font-weight:800; padding:4px 12px; border-radius:20px; }
+html body #purchase-details .print_detail { margin-top:14px; }
+html body #purchase-details .print_detail button { border:1px solid var(--bd-line) !important; background:#fff !important; color:var(--bd-ink) !important; border-radius:30px !important; padding:9px 18px !important; font-size:13.5px !important; font-weight:700; cursor:pointer; transition:background-color .18s ease; }
+html body #purchase-details .print_detail button:hover { background:#f4f7fd !important; }
+
+/* ---------- celular / tablet ---------- */
+@media (max-width:980px) {
+  html body .dr-pix-wrap { grid-template-columns:1fr !important; padding:22px 16px 18px !important; max-width:620px !important; }
+  html body .dr-pix-title h2 { font-size:22px !important; }
+  html body .dr-pix-title p { font-size:14px !important; }
+  html body .dr-pix-qr { position:static; padding:22px 18px 20px !important; }
+  html body .dr-pix-qr > svg:first-child, html body .dr-pix-qr > img { max-width:200px !important; }
+  html body .dr-pix-info .deadline-card { padding:18px 20px !important; }
+  html body .dr-pix-info .deadline-card .date { font-size:17px !important; }
+  html body .dr-pix-howto { padding:20px 18px !important; }
+  html body .dr-pix-steps li { font-size:14px !important; }
+  html body #purchase-details.footer { grid-template-columns:1fr; gap:16px; padding:0 16px !important; margin-bottom:50px !important; max-width:620px !important; }
+  html body #purchase-details .details { padding:20px 18px 18px !important; }
+  html body .dr-pix-qr, html body .dr-pix-info .deadline-card, html body .dr-pix-howto, html body .dr-ticket-email-card { width:100% !important; max-width:none !important; margin:0 !important; box-sizing:border-box; }
+}
