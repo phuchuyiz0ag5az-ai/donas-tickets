@@ -308,7 +308,7 @@ html, body {
     (cart.items||[]).forEach(function(it){
       var qty = it.qty||0;
       for (var i=0;i<qty;i++){
-        out.push({ sector: it.sector||'', ticket: it.ticket||'', unit: Math.round(((it.unit||0)+(it.fee||0))*100)/100, ticketId: it.ticketId||'' });
+        out.push({ sector: it.sector||'', ticket: it.ticket||'', unit: it.unit||0, ticketId: it.ticketId||'' });
       }
     });
     return out;
