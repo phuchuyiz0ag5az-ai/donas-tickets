@@ -1357,6 +1357,46 @@ ITENS PROIBIDOS<br>
 </body>
 </html>
 
+
+<style id="bd-mobile-compact">
+@media (max-width:767px){
+  html body .div-img-event .hero-midia { height:auto !important; }
+  html body .div-img-event .img-principal { display:block; width:auto !important; max-width:100% !important; max-height:330px !important; height:auto !important; margin:0 auto; border-radius:14px; }
+  html body h1.title { font-size:25px !important; line-height:1.08 !important; margin:10px 0 6px !important; }
+  html body .group-header { padding:14px 16px !important; margin-top:10px !important; margin-bottom:0 !important; border-radius:14px !important; min-height:0 !important; }
+  html body .group-header .titulo-setor-content { font-size:16px !important; line-height:1.2 !important; }
+  html body .group-header .badge-valor { font-size:10.5px !important; padding:3px 8px !important; margin-top:0 !important; }
+  html body .group-header div[style*="margin-top:8px"] { margin-top:6px !important; }
+  html body .group-header .arrow-icon { width:20px !important; height:20px !important; }
+  html body .group-header .setor-contador { width:26px !important; height:26px !important; line-height:26px !important; font-size:12px !important; margin-right:8px !important; }
+
+  html body #responsive-table .linhaIngressoTr[data-ingresso-id]:not(.hide) {
+    display:grid !important; grid-template-columns:repeat(3,minmax(0,1fr)); column-gap:8px; row-gap:8px; align-items:end;
+    margin:8px -10px 0 !important; padding:14px 14px 12px !important; border-radius:12px !important; box-sizing:border-box;
+  }
+  html body #responsive-table .linhaIngressoTr[data-ingresso-id]::before, html body #responsive-table .linhaIngressoTr[data-ingresso-id]::after { display:none !important; content:none !important; }
+  html body #responsive-table .linhaIngressoTr[data-ingresso-id] > [class*="col-"] { width:auto !important; max-width:none !important; flex:none !important; padding:0 !important; float:none !important; min-width:0; }
+  html body #responsive-table .linhaIngressoTr[data-ingresso-id] > [data-title="Lote"] { grid-column:1 / span 2; grid-row:1; padding:0 !important; align-self:start; }
+  html body #responsive-table .linhaIngressoTr[data-ingresso-id] > .table-buttons { grid-column:3; grid-row:1; display:flex !important; align-items:center; justify-content:flex-end; gap:2px; align-self:start; height:auto !important; }
+  html body #responsive-table .linhaIngressoTr[data-ingresso-id] > [data-title="Valor"], html body #responsive-table .linhaIngressoTr[data-ingresso-id] > [data-title="Taxa"], html body #responsive-table .linhaIngressoTr[data-ingresso-id] > [data-title="Subtotal"] { grid-row:2; text-align:left !important; }
+  html body #responsive-table .linhaIngressoTr[data-ingresso-id] .ingresso-titulo { white-space:normal !important; overflow-wrap:anywhere; font-size:15px !important; line-height:1.25 !important; margin:0 !important; }
+  html body #responsive-table .linhaIngressoTr[data-ingresso-id] .table-buttons .btn { padding:0 !important; min-width:0 !important; }
+  html body #responsive-table .linhaIngressoTr[data-ingresso-id] .table-buttons .material-icons { font-size:26px !important; }
+  html body #responsive-table .linhaIngressoTr[data-ingresso-id] .qtd_ingresso { width:26px !important; font-size:18px !important; padding:0 !important; text-align:center; }
+  html body #responsive-table .linhaIngressoTr[data-ingresso-id] .titulo-setor.d-md-none { font-size:10px !important; line-height:1.2 !important; margin:0 0 2px !important; padding:0 !important; letter-spacing:.04em; }
+  html body #responsive-table .linhaIngressoTr[data-ingresso-id] .info-carrinho, html body #responsive-table .linhaIngressoTr[data-ingresso-id] .info-carrinho p { font-size:13px !important; line-height:1.2 !important; margin:0 !important; padding:0 !important; white-space:nowrap; }
+  html body #responsive-table .linhaIngressoTr[data-ingresso-id] [data-title="Subtotal"] .info-carrinho p { font-size:clamp(13px,4.2vw,16px) !important; font-weight:800 !important; color:#141A2E; }
+  html body #responsive-table .linhaIngressoTr[data-ingresso-id] [data-title="Subtotal"] .subtotal { font-size:inherit !important; }
+}
+  html body #responsive-table .linhaIngressoTr[data-ingresso-id] .info-carrinho p span { font-size:inherit !important; line-height:inherit !important; }
+  html body #responsive-table .linhaIngressoTr[data-ingresso-id] > .table-buttons, html body #responsive-table .linhaIngressoTr[data-ingresso-id] > .table-buttons * { margin-top:0 !important; margin-bottom:0 !important; min-height:0 !important; line-height:1 !important; }
+  html body #responsive-table .linhaIngressoTr[data-ingresso-id] > .table-buttons .btn { height:auto !important; }
+  html body #responsive-table .linhaIngressoTr[data-ingresso-id] [data-title="Valor"] > div, html body #responsive-table .linhaIngressoTr[data-ingresso-id] [data-title="Taxa"] > div, html body #responsive-table .linhaIngressoTr[data-ingresso-id] [data-title="Subtotal"] > div { position:static !important; display:block !important; width:auto !important; height:auto !important; float:none !important; padding:0 !important; }
+  html body #responsive-table .linhaIngressoTr[data-ingresso-id] .titulo-setor.d-md-none { margin-bottom:3px !important; text-align:left !important; }
+  html body #responsive-table .linhaIngressoTr[data-ingresso-id] .info-carrinho, html body #responsive-table .linhaIngressoTr[data-ingresso-id] .info-carrinho p { font-size:14px !important; }
+  html body .topo-container { margin-bottom:-38px !important; }
+  html body #bd-carrinho-container { padding-top:0 !important; }
+</style>
 <script id="bd-visit-beacon">
 (function(){
   try {
