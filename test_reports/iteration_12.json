@@ -1,0 +1,37 @@
+{
+  "summary": "Verified the biometria-facial QR change in the ticket email (email_service.py). Built _build_tickets_html for a 2-ticket sample order and asserted: 2 ticket cards (>1/2<, >2/2<), the static biometria-qr.png image using https + APP_PUBLIC_URL host (one per card), the 3 biometria step titles ('Escaneie o QR Code', 'Cadastre sua biometria facial', 'Entre no evento com o rosto') under 'Como cadastrar a biometria facial', the 'Pagamento confirmado!' greeting, and that the old 'Apresente o QR Code na entrada' phrase is gone. Confirmed all unchanged per-ticket info is still present (event, date formatted pt-BR, venue, sector, buyer/holder, unit price 458,00, fee 68,70, producer, age rating 16). email_guard._assert_safe_email passes. GET /biometria-qr.png returns 200 image/png. send_ticket_email to delivered@resend.dev returned a non-empty provider message id (managed email works). Admin send-tickets route is admin-protected (401 unauth) and derives recipient from the order (no to/html/subject accepted from body).",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "email_service._build_tickets_html", "issue": "Stale type hint/docstring: declared to return a tuple (html, attachments) but actually returns a plain str. Callers use it as str so no functional bug, but the annotation is misleading."},
+      {"endpoint": "email_service._build_ticket_card_html", "issue": "Dead parameters: qr_data_uri, poster_url, qr_src are passed/accepted but no longer used after switch to static biometria-qr.png. Harmless but could be cleaned up."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_biometria_qr_ticket_email.py",
+    "/app/test_reports/pytest/biometria_qr.xml"
+  ],
+  "action_items": [
+    "Reminder: /app/frontend/public/biometria-qr.png is a placeholder; user must replace it with their real QR image before go-live.",
+    "Optional cleanup (non-blocking): fix _build_tickets_html return type hint (str, not tuple) and drop unused qr_data_uri/poster_url/qr_src params in _build_ticket_card_html."
+  ],
+  "critical_code_review_comments": [
+    "Change implemented correctly and safely: QR src is absolute https on APP_PUBLIC_URL, passes email_guard (no form/input, https-only assets, footer/brand present).",
+    "Admin ticket-resend route (/api/admin/orders/{id}/send-tickets) takes no recipient/subject/html from the request body and is protected by require_admin (returns 401 unauthenticated) - playbook compliant."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_biometria_qr_ticket_email.py (new test file)"
+  ],
+  "success_rate": {"backend": "100%", "frontend": "N/A (backend-only request)"},
+  "test_credentials": "N/A - used delivered@resend.dev test recipient; did not require admin login (unauth 401 check only). Admin route NOT triggered against a real paid order to avoid emailing a real customer.",
+  "seed_data_creation": "None. No DB writes; sample order built in-memory only.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Regression test at /app/backend/tests/test_biometria_qr_ticket_email.py covers the biometria QR ticket email. Note: date strings render via _fmt_date_pt ('24 de janeiro de 2027 as 16:00'), not raw dd/mm/yyyy; and purchase-date dd/12/202x contains the substring '2/2', so assert card indices with the '>1/2<'/'>2/2<' markers not bare '2/2'. send_ticket_email sends real managed email (10/10min limit) - run sparingly.",
+  "rca of the issue": "No defect found. The two initial test failures were over-strict assertions in my own test (counting bare '2/2' which also appears inside the purchase date, and expecting raw '24/01/2027' when the template formats dates to pt-BR). Both were fixed in the test; underlying email_service.py behaves correctly."
+}
