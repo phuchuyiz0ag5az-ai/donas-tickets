@@ -186,7 +186,7 @@ html, body {
 #dr-insurance-row{font-size:16px!important}
 }
 </style>
-<link rel="stylesheet" href="/bd-theme.css"></head>
+<link rel="stylesheet" href="/bd-theme.css"><link rel="stylesheet" href="/pagamento-cartao-layout.css?v=3"></head>
  <!-- <body class="" id="Event"> -->
  <body class=accesible id=Event style=font-size:14px>
 <a href=#container class=skip-link>Skip to Main Content</a>
@@ -263,10 +263,14 @@ html, body {
  <div id=detail_container class=detail-container>
  <div id=event_content data-view=event/picker/multi_map/multi_map_picker data-fetch_summary='{"model":{"model":"Event","id":"15686"}}'></div>
  </div>
+<section id="bd-pc-hero" data-testid="pc-hero">
+<ol class="bd-steps" data-testid="pc-steps"><li class="done">Ingressos</li><li class="done">Seus dados</li><li class="current">Pagamento</li><li>Confirmação</li></ol>
+<div class="bd-ev" data-testid="pc-event-card"><img src="/supercopa/poster.jpg" alt="Supercopa Rei 2027"><div><span class="bd-ev-tag">Final da Supercopa</span><h2>Flamengo x Palmeiras</h2><ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#024DDF" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>24/01/2027 · 16:00</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#024DDF" stroke-width="2" stroke-linecap="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Arena Mané Garrincha — Brasília/DF</li></ul></div></div>
+</section>
  <div class=cart id=checkoutCart style=display:flex>
  <div class=checkout-process>
- <div class=checkout-actions id=checkout-actions data-view data-fetch_summary='{"model":{"model":"Event","id":"15686"}}' data-title="Novo endereço de cobrança" data-description="O endereço de cobrança deve corresponder ao método de pagamento" data-country=BRASIL><h1>Selecione a forma de pagamento</h1>
-<ul class=checkout-options id=method_list> <div data-view data-elementid=pm_37 data-fetch_summary='{"model":{"model":"Event","id":"15686"}}'><li class=payment_method data-id=37 id=pm_37>
+ <div class=checkout-actions id=checkout-actions data-view data-fetch_summary='{"model":{"model":"Event","id":"15686"}}' data-title="Novo endereço de cobrança" data-description="O endereço de cobrança deve corresponder ao método de pagamento" data-country=BRASIL><h1>Selecione a forma de pagamento</h1><p class="bd-sub">Escolha como deseja pagar. Seus ingressos são enviados assim que o pagamento for confirmado.</p>
+<ul class=checkout-options id=method_list> <div data-view data-elementid=pm_37 data-fetch_summary='{"model":{"model":"Event","id":"15686"}}'><li class=payment_method data-id=37 id=pm_37><span class="bd-reco">Mais rápido</span>
  <div class=option-icon>
  <img src='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40"><rect fill-opacity="0"/></svg>' style="background-blend-mode:normal!important;background-clip:content-box!important;background-position:50% 50%!important;background-color:rgba(0,0,0,0)!important;background-image:var(--sf-img-23)!important;background-size:100% 100%!important;background-origin:content-box!important;background-repeat:no-repeat!important">
  </div>
@@ -275,11 +279,18 @@ html, body {
  <p>
  Pagamento instantâneo via QR Code ou Copia e Cola.
  </p>
+ <div class="bd-pix-perks" data-testid="pc-pix-perks"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Aprovação em segundos</span><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Disponível 24h</span><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Pague pelo app do seu banco</span></div>
  </div>
  <div class=option-value>
  <small> <span></span></small>
  </div>
-</li></div></ul></div>
+</li></div></ul>
+<div class="bd-how" data-testid="pc-how-it-works"><h3>Como funciona o pagamento com Pix</h3><ol>
+<li><span><b>Gere o QR Code</b>Clique em Pix acima para ver o código de pagamento.</span></li>
+<li><span><b>Pague no app do seu banco</b>Escaneie o QR Code ou use o Pix Copia e Cola.</span></li>
+<li><span><b>Receba seus ingressos</b>Após a confirmação, eles ficam disponíveis em Meus pedidos.</span></li></ol></div>
+<div class="bd-trust" data-testid="pc-trust"><div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#024DDF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><span><b>Compra segura</b>Seus dados protegidos</span></div><div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#024DDF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg><span><b>Entrada por biometria</b>Acesso facial sem custo</span></div><div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#024DDF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span><b>Ingresso digital</b>Sem filas e sem impressão</span></div></div>
+</div>
  <div class=checkout-resume id=checkout-resume style=display:block data-view=event/checkout_summary data-fetch_summary='{"model":{"model":"Event","id":"15686"}}'><div class=buy-resume id=checkoutSummary>
  <div class=resume-header id=summaryHeader>
  <h2>Resumo da seleção</h2>
