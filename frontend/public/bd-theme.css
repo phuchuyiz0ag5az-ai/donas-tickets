@@ -8,3 +8,4 @@
 .navbar .bd-logo-img{display:block!important;width:151px!important;height:44px!important;margin:8px 0!important;object-fit:contain!important}
 @media (max-width:860px){.navbar .bd-logo-img{width:130px!important;height:38px!important;margin:11px 0!important}}
 #dr-hamb-btn span{background:#141A2E!important}
+.btn-primary.next,.btn.btn-primary.btn-block.next{background-color:#024DDF!important;border-color:#024DDF!important}

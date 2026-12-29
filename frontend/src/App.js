@@ -2,7 +2,6 @@ import "@/App.css";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import Home from "./pages/Home";
 import Pagamento from "./pages/Pagamento";
-import Identificacao from "./pages/Identificacao";
 import Dados from "./pages/Dados";
 import PagamentoFinal from "./pages/PagamentoFinal";
 import PagamentoCartao from "./pages/PagamentoCartao";
@@ -39,7 +38,7 @@ function App() {
 
               <Route path="/checkout" element={<Navigate to="/pagamento" replace />} />
               <Route path="/pagamento" element={<Pagamento />} />
-              <Route path="/identificacao" element={<Identificacao />} />
+              <Route path="/identificacao" element={<Navigate to="/pagamento" replace />} />
               <Route path="/dados" element={<Dados />} />
               <Route path="/pagamento-final" element={<PagamentoFinal />} />
               <Route path="/pagamento-cartao" element={<PagamentoCartao />} />

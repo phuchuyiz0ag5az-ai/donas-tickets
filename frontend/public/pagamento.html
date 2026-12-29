@@ -262,6 +262,8 @@ html, body {
  <p class=terms-lead>Revise e aceite os termos abaixo para continuar com a sua compra.</p>
  <p class=terms-text>Declaro que li e <strong>ACEITO</strong> os <a href="javascript:void(0)">Termos de Uso</a>, os <a href="javascript:void(0)">Termos de Compra</a>, a <a href="javascript:void(0)">Política de Cookies</a> e a <a href="javascript:void(0)">Política de Privacidade da Bilheteria Digital</a>, bem como os termos e condições do organizador do evento. Ao efetuar a compra, concordo com as regras de uso do(s) ingresso(s) e estou ciente de que o organizador poderá me enviar informações úteis sobre o evento, como horários, acesso, itens permitidos e orientações gerais, por meios eletrônicos. Meus dados pessoais serão tratados conforme as políticas acima, em conformidade com a legislação vigente.</p>
 </div>
+<div class="bd-bio" data-testid="biometric-access-card"><div class="bd-bio-ic"><svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="#024DDF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V9a3 3 0 0 1 3-3h7M32 6h7a3 3 0 0 1 3 3v7M42 32v7a3 3 0 0 1-3 3h-7M16 42H9a3 3 0 0 1-3-3v-7"/><path d="M17 19v3M31 19v3M24 19v8h-3M17 32c2 2.6 4.3 3.8 7 3.8s5-1.2 7-3.8"/></svg></div><div class="bd-bio-tx"><h3>Acesso ao evento por biometria facial</h3><p>A entrada na Arena Mané Garrincha será liberada por <strong>reconhecimento facial</strong> do titular. Não é preciso imprimir nem apresentar ingresso.</p><ul><li>Informe seus dados corretamente na próxima etapa.</li><li>Leve um documento oficial com foto.</li></ul></div></div>
+<style>.bd-bio{display:flex;gap:16px;align-items:flex-start;margin:0 0 18px;padding:18px 20px;background:#EEF4FF;border:1px solid #cfe0ff;border-radius:12px}.bd-bio-ic{flex:0 0 auto;width:56px;height:56px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(2,77,223,.15)}.bd-bio h3{margin:0 0 6px;font-size:16px;font-weight:700;color:#141A2E}.bd-bio p{margin:0 0 8px;font-size:14px;line-height:1.5;color:#2b3350}.bd-bio ul{margin:0;padding-left:18px;font-size:13px;color:#2b3350;line-height:1.6}@media(max-width:600px){.bd-bio{padding:14px;gap:12px}.bd-bio-ic{width:46px;height:46px}.bd-bio-ic svg{width:30px;height:30px}}</style>
 <div class="options-cart process_action row">
  <div class=col-xs-6></div>
  <div class=col-xs-6>
@@ -494,7 +496,8 @@ facebook" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA8AAAAcCAYAAAC+lOV
     btn.style.cursor = 'pointer';
     btn.addEventListener('click', function(e){
       e.preventDefault();
-      window.top.location.href = '/identificacao';
+      try { localStorage.setItem('dr_delivery', JSON.stringify({id:'FACIAL',label:'Acesso por biometria facial'})); } catch(err){}
+      window.top.location.href = '/dados';
     });
   }
   if (document.readyState==='loading') document.addEventListener('DOMContentLoaded', attach); else attach();

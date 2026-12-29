@@ -17,3 +17,4 @@ Importar repo `donas-eventim-ticket-001` (React + FastAPI + MongoDB) e transform
 - P1: Ajustes finos mobile do funil (pix/cartão) e imagens do hero em mobile.
 - P2: Compartilhar link ("Copie e compartilhe") funcional.
 - 2026-12: rebrand total (Eventim->Bilheteria Digital), eventos demo antigos removidos, sem desconto PIX.
+- Fluxo: home -> /pagamento (termos + biometria facial) -> /dados -> pagamento-final -> pix/cartão. /checkout e /identificacao removidos (redirect).
