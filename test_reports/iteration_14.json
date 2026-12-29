@@ -1,0 +1,29 @@
+{
+  "summary": "Tested the Pix page change: pending vs confirmed stepper and Status badge. I created a test order through the API (guest g_TEST_pixpaid01, customer_email delivered@resend.dev, TEST_ name), loaded /pix with localStorage dr_order_backend_id/dr_guest_id/dr_cart set, and marked the order paid with POST /api/admin/orders/{id}/mark-paid. I did not use send-tickets, so no e-mail went out. The page's 4s poll picked up the paid status live. I read the computed styles inside the pix.html iframe on desktop (1920x1080) and mobile (390x844). PENDING: steps 1-2 green ✓, step 3 'Pagamento' current blue rgb(2,77,223) with number 3, step 4 grey with number 4, Status 'Em andamento' rgb(154,106,0) on #fff4d6, title 'Aguardando pagamento', QR shown. PAID: body.bd-paid added, all 4 steps show ✓ on green rgb(18,148,90) with green connector lines, Status 'Confirmado' with class bd-status-ok, rgb(13,110,67) on #e3f6ec, title 'Pagamento confirmado!' in green, 'Imprimir ingressos' button shown, QR hidden. After drRegeneratePix(): bd-paid removed, step 3 back to blue current, step 4 grey, Status back to 'Em andamento' in yellow, title 'Aguardando pagamento'. All requested behaviour works. Test order deleted afterwards.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "pix.html drRegeneratePix", "issue": "It restores the pending look but does not remove the #dr-print-tickets-btn ('Imprimir ingressos') button and does not reset window.__drPaid. So after a regenerate from the paid state the print button stays visible next to 'Aguardando pagamento'. Polling also stays stopped, and drShowPaymentConfirmed returns early because the button already exists, so the page can never flip back to confirmed. This only happens if regenerate is called after the order is paid.", "selector": "[data-testid=print-tickets-button]", "priority": "LOW"},
+      {"component": "Stepper on mobile (<=860px), paid state", "issue": "In the paid state step 3 keeps class 'current', so on mobile the only label shown is 'Pagamento' (all 4 circles are green ✓). Showing 'Confirmação' as the label would read better once payment is confirmed. Cosmetic only.", "selector": "#bd-pc-hero .bd-steps li.current", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "/pix with an existing order (dr_order_backend_id only)", "issues": ["The order/payment number shows a random number (e.g. #86034652) instead of the backend order_number (62237012), because ensureOrderCreated returns {id, _existing:true} with no order_number and dr_order_id was not set. This existed before this change and may be caused by my partial localStorage seeding; in the real funnel dr_order_id is probably set.", "Total/Valor showed R$ 0,00 with my seeded dr_cart. This is most likely a test-data format mismatch, not part of this change."]}
+    ]
+  },
+  "test_report_links": [],
+  "action_items": [
+    "Optional: in drRegeneratePix, remove #dr-print-tickets-btn and reset window.__drPaid (and restart polling) so the page can flip back to confirmed",
+    "Optional: when body.bd-paid is set, make 'Confirmação' the labelled step on mobile"
+  ],
+  "critical_code_review_comments": [
+    "server.py admin_login has hardcoded fallback credentials (PAINEL_USERNAME/PAINEL_PASSWORD defaults 'donas'/'Seinao10@@'). Credentials should come from env only, with no defaults.",
+    "/app/memory/test_credentials.md is missing or empty; the admin credentials came from the review request and server.py"
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A (only mark-paid, create and delete were used, all returned 200)", "frontend": "100% of the requested checks passed"},
+  "seed_data_creation": "One TEST order (id 2493881e-35fe-43e0-8e1b-381d36a7f666, guest g_TEST_pixpaid01, delivered@resend.dev) was created and then deleted with DELETE /api/admin/orders/{id}. Between the two runs it was reset to pending with mongosh (filtered by id and guest_id). Real paid orders were not touched.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "/pix is a React shell that iframes /pix.html. Run Playwright evaluate calls in the frame whose url contains 'pix.html'. To reach the paid state: create an order with POST /api/orders and an X-Guest-Id header, set localStorage dr_order_backend_id and dr_guest_id, open /pix, then call POST /api/admin/orders/{id}/mark-paid (sends no e-mail). The page polls every 4s."
+}
