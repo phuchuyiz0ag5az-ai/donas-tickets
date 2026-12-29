@@ -1,0 +1,8 @@
+.navbar{background-color:#fff!important;border-bottom:1px solid #e6e8ee;box-shadow:0 1px 6px rgba(20,26,46,.06)!important}
+.navbar .navbar-menu a,.navbar a{color:#141A2E!important}
+.navbar .logo{height:34px!important;width:auto;margin:13px 0}
+.navbar .navbar-toggle .icon-bar,.navbar .navbar-toggler-icon{background-color:#141A2E!important}
+.navbar svg,.navbar .fa,.navbar i{color:#141A2E!important;fill:#141A2E}
+.navbar .logo,.navbar .logo-light{filter:none!important;opacity:1!important}
+.navbar .logo{width:118px!important;max-width:none!important;height:34px!important;object-fit:contain}
+.navbar .bd-logo-img{display:block;width:118px;height:34px;margin:13px 0;object-fit:contain}
