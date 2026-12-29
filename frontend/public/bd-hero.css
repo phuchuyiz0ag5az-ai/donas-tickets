@@ -39,3 +39,7 @@ html body main#container { background:linear-gradient(180deg,#eaf0fb 0,#f3f6fc 3
 .bd-hero-band { background:linear-gradient(180deg,#eaf0fb 0,#f3f6fc 100%); padding-bottom:24px; }
 .bd-hero-band { padding-top:60px; }
 @media (max-width:860px) { .bd-hero-band { padding-top:58px; } }
+
+body.bd-paid #bd-pc-hero .bd-steps li { color:var(--bd-ink) !important; }
+body.bd-paid #bd-pc-hero .bd-steps li::before { content:"✓" !important; background:var(--bd-green) !important; border-color:var(--bd-green) !important; color:#fff !important; box-shadow:none !important; }
+body.bd-paid #bd-pc-hero .bd-steps li::after { background:var(--bd-green) !important; }

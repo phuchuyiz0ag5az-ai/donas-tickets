@@ -164,7 +164,7 @@ html, body {
 }
 </style><link rel=stylesheet href="/mobile-fixes.css?v=20261208m">
 <link rel=stylesheet href="/pix-ui.css?v=4">
-<link rel="stylesheet" href="/bd-theme.css"><link rel="stylesheet" href="/bd-hero.css?v=3"><link rel="stylesheet" href="/pix-layout.css?v=4"></head>
+<link rel="stylesheet" href="/bd-theme.css"><link rel="stylesheet" href="/bd-hero.css?v=4"><link rel="stylesheet" href="/pix-layout.css?v=5"></head>
  <!-- <body class="" id="Event"> -->
  <body class=accesible id=Event style=font-size:14px>
 <style id="dr-pix-boot-style">
@@ -932,6 +932,8 @@ facebook" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA8AAAAcCAYAAAC+lOV
         window.drShowPaymentConfirmed = function(reservationToken){
           if (document.getElementById('dr-print-tickets-btn')) return; // already shown
           window.__drPaid = true;
+          document.body.classList.add('bd-paid');
+          document.querySelectorAll('#payment .PENDING-color').forEach(function(el){ el.textContent = 'Confirmado'; el.classList.add('bd-status-ok'); });
           var title = document.getElementById('dr-pix-main-title');
           var subtitle = document.getElementById('dr-pix-main-subtitle');
           var qrBox = document.querySelector('.dr-pix-qr');
@@ -976,6 +978,8 @@ facebook" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA8AAAAcCAYAAAC+lOV
           var infoBox2 = document.querySelector('.dr-pix-info');
           var copyBtn2 = document.getElementById('dr-copy-code');
           var ipaidBtn2 = document.getElementById('dr-ipaid');
+          document.body.classList.remove('bd-paid');
+          document.querySelectorAll('#payment .PENDING-color').forEach(function(el){ el.textContent = 'Em andamento'; el.classList.remove('bd-status-ok'); });
           if (title){ title.textContent = 'Aguardando pagamento'; title.style.removeProperty('color'); }
           if (subtitle){ subtitle.textContent = 'Escaneie o QR Code ou copie o código para pagar via PIX. Seus ingressos serão emitidos assim que o pagamento for confirmado.'; }
           if (newPixLink2){ newPixLink2.style.display = 'none'; }

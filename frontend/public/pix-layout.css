@@ -99,3 +99,5 @@ html body #purchase-details .print_detail button:hover { background:#f4f7fd !imp
   html body #purchase-details .details { padding:20px 18px 18px !important; }
   html body .dr-pix-qr, html body .dr-pix-info .deadline-card, html body .dr-pix-howto, html body .dr-ticket-email-card { width:100% !important; max-width:none !important; margin:0 !important; box-sizing:border-box; }
 }
+
+html body #purchase-details .PENDING-color.bd-status-ok { background:#e3f6ec !important; color:#0d6e43 !important; }
