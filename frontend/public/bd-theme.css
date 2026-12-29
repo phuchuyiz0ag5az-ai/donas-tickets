@@ -5,4 +5,6 @@
 .navbar svg,.navbar .fa,.navbar i{color:#141A2E!important;fill:#141A2E}
 .navbar .logo,.navbar .logo-light{filter:none!important;opacity:1!important}
 .navbar .logo{width:118px!important;max-width:none!important;height:34px!important;object-fit:contain}
-.navbar .bd-logo-img{display:block;width:118px;height:34px;margin:13px 0;object-fit:contain}
+.navbar .bd-logo-img{display:block!important;width:151px!important;height:44px!important;margin:8px 0!important;object-fit:contain!important}
+@media (max-width:860px){.navbar .bd-logo-img{width:130px!important;height:38px!important;margin:11px 0!important}}
+#dr-hamb-btn span{background:#141A2E!important}

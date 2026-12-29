@@ -1350,8 +1350,11 @@ ITENS PROIBIDOS<br>
         });
       });
       if (!items.length) return;
-      try { localStorage.setItem('dr_cart', JSON.stringify({ items: items, savedAt: Date.now() })); } catch(err){}
-      window.top.location.href = '/checkout';
+      try {
+        localStorage.setItem('dr_cart', JSON.stringify({ items: items, savedAt: Date.now() }));
+        localStorage.setItem('dr_insurance', JSON.stringify({ selected: false, value: 0 }));
+      } catch(err){}
+      window.top.location.href = '/pagamento';
     }
   });
 
