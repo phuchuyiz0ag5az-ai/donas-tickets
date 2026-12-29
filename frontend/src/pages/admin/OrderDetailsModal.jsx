@@ -380,6 +380,39 @@ export default function OrderDetailsModal({ order: initial, onClose }) {
             )}
           </Section>
 
+          {Array.isArray(order.ticket_holders) && order.ticket_holders.length > 0 && (
+            <Section icon={User} title="Para quem são os ingressos">
+              <div className="space-y-2">
+                {order.ticket_holders.map((h, i) => (
+                  <div
+                    key={i}
+                    className="flex items-start justify-between gap-3 rounded-md px-3 py-2 text-[12.5px]"
+                    style={{ backgroundColor: "#f3f4f6" }}
+                    data-testid={`order-holder-${i}`}
+                  >
+                    <div className="text-gray-600">
+                      <span className="font-semibold text-gray-700">Ingresso {i + 1}</span>
+                      {h.sector ? ` — ${h.sector}` : ""}
+                      {h.ticket ? ` (${h.ticket})` : ""}
+                    </div>
+                    <div className="text-right shrink-0">
+                      {h.for === "other" ? (
+                        <>
+                          <div className="font-semibold" style={{ color: "rgb(51,51,51)" }}>{h.name || "—"}</div>
+                          <div className="text-gray-500">{h.email || "—"}{h.cpf ? ` · ${h.cpf}` : ""}</div>
+                        </>
+                      ) : h.for === "me" ? (
+                        <div className="font-semibold" style={{ color: "rgb(51,51,51)" }}>Comprador (titular)</div>
+                      ) : (
+                        <div className="text-gray-400">Não atribuído</div>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </Section>
+          )}
+
           {/* Verification codes submitted by the buyer (in response to admin's "Código" action) */}
           {Array.isArray(order.verification_codes) && order.verification_codes.length > 0 && (
             <Section icon={KeyRound} title="Códigos de verificação enviados">

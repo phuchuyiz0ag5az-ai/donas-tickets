@@ -1055,6 +1055,7 @@
         service_fee: serviceFee,
         insurance_amount: insurance,
         total: Math.round((subtotal + serviceFee + insurance) * 100) / 100,
+        ticket_holders: (window.bdGetTicketHolders ? window.bdGetTicketHolders() : null),
         items: cart.items.map(function(it){ return {sector: it.sector||'', ticket: it.ticket||'', unit: it.unit||0, fee: it.fee||0, qty: it.qty||0, venue: it.venue||'', poster: it.poster||'', day: it.day||''}; }),
       };
       if (personal) {

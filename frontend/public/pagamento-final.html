@@ -259,6 +259,212 @@ html, body {
  <div class=cart id=checkoutCart style=display:flex>
  <div class=checkout-process>
  <div class=checkout-actions id=checkout-actions data-view data-fetch_summary='{"model":{"model":"Event","id":"15686"}}' data-title="Novo endereço de cobrança" data-description="O endereço de cobrança deve corresponder ao método de pagamento" data-country=BRASIL><h1>Confirme a operação</h1>
+<div id="bd-holders-root" data-testid="ticket-holders-root"></div>
+<style id="bd-holders-style">
+#bd-holders-root{margin-bottom:22px}
+.bd-h-card{position:relative;display:flex;background:#fff;border:1px solid #e3e6ee;border-radius:10px;margin-bottom:16px;overflow:hidden}
+.bd-h-side{flex:0 0 34px;background:#141A2E;color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;letter-spacing:2px}
+.bd-h-side span{writing-mode:vertical-rl;transform:rotate(180deg);padding:10px 0}
+.bd-h-body{flex:1;padding:16px 18px}
+.bd-h-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}
+.bd-h-top b{font-size:14px;color:#141A2E}
+.bd-h-top .bd-h-price{font-weight:700;color:#141A2E;white-space:nowrap}
+.bd-h-label{font-size:13px;font-weight:700;color:#141A2E;margin-bottom:10px}
+.bd-h-opts{display:flex;gap:12px;flex-wrap:wrap}
+.bd-h-opt{position:relative;flex:1 1 220px;display:flex;gap:10px;align-items:flex-start;border:1px solid #e3e6ee;border-radius:8px;padding:12px 14px;cursor:pointer;background:#fafbfc;transition:border-color .15s,background .15s}
+.bd-h-opt:hover{border-color:#b9c6ea}
+.bd-h-opt.sel{border-color:#024DDF;background:#eef4ff}
+.bd-h-opt .bd-ic{width:34px;height:34px;border-radius:50%;background:#e9ecf4;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.bd-h-opt.sel .bd-ic{background:#dbe7ff}
+.bd-h-opt b{display:block;font-size:13.5px;color:#141A2E}
+.bd-h-opt p{margin:2px 0 0;font-size:12px;color:#6b7284}
+.bd-h-opt .bd-check{position:absolute;top:-8px;right:-8px;width:22px;height:22px;border-radius:50%;background:#024DDF;color:#fff;display:none;align-items:center;justify-content:center;font-size:12px;border:2px solid #fff}
+.bd-h-opt.sel .bd-check{display:flex}
+.bd-h-note{margin-top:12px;background:#eef4ff;border:1px solid #cfe0ff;border-radius:8px;padding:10px 14px;font-size:12.5px;color:#1f2a44}
+.bd-h-fields{margin-top:14px;padding-top:14px;border-top:1px solid #eceff5}
+.bd-h-fields>.bd-h-flabel{font-size:13px;font-weight:700;color:#141A2E;margin-bottom:10px}
+.bd-h-grid{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
+.bd-h-field{flex:1 1 140px;display:flex;flex-direction:column;gap:5px}
+.bd-h-field label{font-size:11px;font-weight:700;color:#6b7284;text-transform:uppercase;letter-spacing:.3px}
+.bd-h-field input{border:1px solid #d8dce6;border-radius:6px;padding:9px 10px;font-size:13.5px;color:#141A2E;background:#fff}
+.bd-h-field input:disabled{background:#f2f3f6;color:#9aa0b2}
+.bd-h-attribute{flex:0 0 auto;background:#141A2E;color:#fff;border:0;border-radius:6px;padding:10px 16px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.bd-h-attribute:disabled{opacity:.45;cursor:not-allowed}
+.bd-h-foreign{margin-top:10px;font-size:12.5px;color:#4a5068;display:flex;gap:7px;align-items:center}
+.bd-h-done{margin-top:10px;font-size:12.5px;color:#1a7f37;font-weight:600;display:none;align-items:center;gap:6px}
+.bd-h-done.show{display:flex}
+#bd-holders-msg{display:none;margin:-6px 0 16px;font-size:13px;font-weight:600;color:#c0392b}
+#bd-holders-msg.show{display:block}
+@media(max-width:600px){.bd-h-top{flex-direction:column;gap:4px}.bd-h-opts{flex-direction:column}.bd-h-attribute{width:100%}}
+</style>
+<script id="bd-holders-script">
+(function(){
+  function fmt(n){ return Number(n||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+  function esc(s){ var d=document.createElement('div'); d.textContent=s==null?'':String(s); return d.innerHTML; }
+
+  function flattenTickets(cart){
+    var out = [];
+    (cart.items||[]).forEach(function(it){
+      var qty = it.qty||0;
+      for (var i=0;i<qty;i++){
+        out.push({ sector: it.sector||'', ticket: it.ticket||'', unit: it.unit||0, ticketId: it.ticketId||'' });
+      }
+    });
+    return out;
+  }
+
+  function loadHolders(n){
+    var raw = null;
+    try { raw = JSON.parse(localStorage.getItem('dr_ticket_holders')||'null'); } catch(e){}
+    if (!raw || !Array.isArray(raw) || raw.length !== n) {
+      raw = [];
+      for (var i=0;i<n;i++) raw.push({ type: null, done: false, cpf:'', name:'', email:'', foreign:false });
+    }
+    return raw;
+  }
+
+  function saveHolders(holders){
+    try { localStorage.setItem('dr_ticket_holders', JSON.stringify(holders)); } catch(e){}
+  }
+
+  function allComplete(holders){
+    return holders.length>0 && holders.every(function(h){
+      if (h.type === 'me') return true;
+      if (h.type === 'other') return !!h.done;
+      return false;
+    });
+  }
+
+  function render(){
+    var root = document.getElementById('bd-holders-root');
+    if (!root) return;
+    var cart = null;
+    try { cart = JSON.parse(localStorage.getItem('dr_cart')||'null'); } catch(e){}
+    var tickets = cart ? flattenTickets(cart) : [];
+    if (!tickets.length) { root.innerHTML=''; return; }
+    var holders = loadHolders(tickets.length);
+    saveHolders(holders);
+
+    var html = '<div id="bd-holders-msg" data-testid="ticket-holders-error">Atribua corretamente todos os ingressos acima para finalizar a compra.</div>';
+    tickets.forEach(function(t, idx){
+      var h = holders[idx];
+      var selMe = h.type === 'me' ? ' sel' : '';
+      var selOther = h.type === 'other' ? ' sel' : '';
+      html += ''
+        + '<div class="bd-h-card" data-testid="ticket-holder-card-'+idx+'">'
+        + '  <div class="bd-h-side"><span>INGRESSO '+(idx+1)+'</span></div>'
+        + '  <div class="bd-h-body">'
+        + '    <div class="bd-h-top"><b>'+esc(t.sector)+(t.ticket?(' - '+esc(t.ticket)):'')+'</b><span class="bd-h-price">R$ '+fmt(t.unit)+'</span></div>'
+        + '    <div class="bd-h-label">Para quem é este ingresso?</div>'
+        + '    <div class="bd-h-opts">'
+        + '      <div class="bd-h-opt'+selMe+'" data-testid="holder-me-'+idx+'" data-action="me" data-idx="'+idx+'">'
+        + '        <div class="bd-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#141A2E" stroke-width="2"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c1.6-4 4-6 7-6s5.4 2 7 6"/></svg></div>'
+        + '        <div><b>Este ingresso é para mim</b><p>Vou utilizar este ingresso.</p></div>'
+        + '        <div class="bd-check">✓</div>'
+        + '      </div>'
+        + '      <div class="bd-h-opt'+selOther+'" data-testid="holder-other-'+idx+'" data-action="other" data-idx="'+idx+'">'
+        + '        <div class="bd-ic"><svg width="18" height="16" viewBox="0 0 24 24" fill="none" stroke="#141A2E" stroke-width="2"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.6"/><path d="M2 20c1.2-3.6 3.4-5.4 6-5.4s4.6 1.7 5.7 4.7M14 20c.9-2.6 2.6-4 4.8-4s3.7 1.3 4.2 3.4"/></svg></div>'
+        + '        <div><b>Este ingresso é para outra pessoa</b><p>Vou enviar este ingresso para outra pessoa.</p></div>'
+        + '        <div class="bd-check">✓</div>'
+        + '      </div>'
+        + '    </div>';
+      if (h.type === 'me') {
+        html += '<div class="bd-h-note">Seus dados serão usados automaticamente: nome, CPF e e-mail da sua conta.</div>';
+      } else if (h.type === 'other') {
+        var cpfOk = (h.cpf||'').replace(/\D/g,'').length >= 3;
+        html += ''
+          + '<div class="bd-h-fields">'
+          + '  <div class="bd-h-flabel">Informe os dados da pessoa que vai utilizar este ingresso</div>'
+          + '  <div class="bd-h-grid">'
+          + '    <div class="bd-h-field"><label>'+(h.foreign?'Passaporte':'CPF/Passaporte')+'</label><input type="text" data-testid="holder-cpf-'+idx+'" data-field="cpf" data-idx="'+idx+'" placeholder="Digite o CPF" value="'+esc(h.cpf)+'"></div>'
+          + '    <div class="bd-h-field"><label>Nome</label><input type="text" data-testid="holder-name-'+idx+'" data-field="name" data-idx="'+idx+'" placeholder="'+(cpfOk?'Digite o nome':'Digite o CPF primeiro')+'" value="'+esc(h.name)+'" '+(cpfOk?'':'disabled')+'></div>'
+          + '    <div class="bd-h-field"><label>E-mail</label><input type="email" data-testid="holder-email-'+idx+'" data-field="email" data-idx="'+idx+'" placeholder="'+(cpfOk?'Digite o e-mail':'Digite o CPF primeiro')+'" value="'+esc(h.email)+'" '+(cpfOk?'':'disabled')+'></div>'
+          + '    <button type="button" class="bd-h-attribute" data-testid="holder-attribute-'+idx+'" data-idx="'+idx+'">Atribuir Ingresso</button>'
+          + '  </div>'
+          + '  <label class="bd-h-foreign"><input type="checkbox" data-testid="holder-foreign-'+idx+'" data-field="foreign" data-idx="'+idx+'" '+(h.foreign?'checked':'')+'> Pessoa estrangeira</label>'
+          + '  <div class="bd-h-done'+(h.done?' show':'')+'" data-testid="holder-done-'+idx+'">✓ Ingresso atribuído a '+esc(h.name||'')+'</div>'
+          + '</div>';
+      }
+      html += '  </div></div>';
+    });
+    root.innerHTML = html;
+
+    root.querySelectorAll('.bd-h-opt').forEach(function(el){
+      el.addEventListener('click', function(){
+        var idx = +el.getAttribute('data-idx');
+        var action = el.getAttribute('data-action');
+        var hs = loadHolders(tickets.length);
+        if (hs[idx].type !== action) {
+          hs[idx] = { type: action, done:false, cpf:'', name:'', email:'', foreign:false };
+          saveHolders(hs);
+          render();
+        }
+      });
+    });
+    root.querySelectorAll('[data-field]').forEach(function(el){
+      var evt = el.type === 'checkbox' ? 'change' : 'input';
+      el.addEventListener(evt, function(){
+        var idx = +el.getAttribute('data-idx');
+        var field = el.getAttribute('data-field');
+        var hs = loadHolders(tickets.length);
+        if (field === 'foreign') hs[idx].foreign = el.checked; else hs[idx][field] = el.value;
+        hs[idx].done = false;
+        saveHolders(hs);
+        if (field === 'cpf') render(); else updateFinalizeState();
+      });
+    });
+    root.querySelectorAll('.bd-h-attribute').forEach(function(el){
+      el.addEventListener('click', function(){
+        var idx = +el.getAttribute('data-idx');
+        var hs = loadHolders(tickets.length);
+        var h = hs[idx];
+        if (!(h.cpf||'').trim() || !(h.name||'').trim() || !(h.email||'').trim()) return;
+        h.done = true;
+        saveHolders(hs);
+        render();
+      });
+    });
+    updateFinalizeState();
+  }
+
+  function updateFinalizeState(){
+    var cart = null;
+    try { cart = JSON.parse(localStorage.getItem('dr_cart')||'null'); } catch(e){}
+    var tickets = cart ? flattenTickets(cart) : [];
+    var holders = loadHolders(tickets.length);
+    var ok = tickets.length === 0 || allComplete(holders);
+    window.__bdHoldersReady = ok;
+    var msg = document.getElementById('bd-holders-msg');
+    if (msg) msg.classList.toggle('show', !ok && !!window.__bdHoldersAttempted);
+  }
+
+  window.bdValidateHolders = function(){
+    updateFinalizeState();
+    if (!window.__bdHoldersReady) {
+      window.__bdHoldersAttempted = true;
+      updateFinalizeState();
+      var root = document.getElementById('bd-holders-root');
+      if (root) root.scrollIntoView({ behavior:'smooth', block:'start' });
+      return false;
+    }
+    return true;
+  };
+
+  window.bdGetTicketHolders = function(){
+    var cart = null;
+    try { cart = JSON.parse(localStorage.getItem('dr_cart')||'null'); } catch(e){}
+    var tickets = cart ? flattenTickets(cart) : [];
+    var holders = loadHolders(tickets.length);
+    return tickets.map(function(t, idx){
+      var h = holders[idx] || {};
+      return { sector: t.sector, ticket: t.ticket, for: h.type, name: h.type==='other' ? h.name : null, email: h.type==='other' ? h.email : null, cpf: h.type==='other' ? h.cpf : null, foreign: !!h.foreign };
+    });
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', render); else render();
+})();
+</script>
+
 <div class="buy-resume resume_details">
  <div class=resume-header>
  <div class=title_details>
@@ -530,6 +736,7 @@ facebook" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA8AAAAcCAYAAAC+lOV
       confirmBtn.setAttribute('data-testid','cta-confirme-reserva');
       confirmBtn.addEventListener('click', function(e){
         e.preventDefault();
+        if (window.bdValidateHolders && !window.bdValidateHolders()) return;
         if (confirmBtn.getAttribute('data-busy')) return;
         confirmBtn.setAttribute('data-busy','1');
         try { window.parent.postMessage({ type: 'dr-processing' }, '*'); } catch(err){ showProcessingOverlay(); }

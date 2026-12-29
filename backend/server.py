@@ -229,6 +229,7 @@ class Order(BaseModel):
     customer_name: Optional[str] = None
     billing: Optional[dict] = None         # Personal data snapshot: fullName, birth, email, phone, firstName, lastName, cep, state, city, neighborhood, street, number, apartment
     items: Optional[List[dict]] = None     # Per-ticket breakdown: [{sector, ticket, unit, qty}] — each may have its own price (different lots/sectors in one cart)
+    ticket_holders: Optional[List[dict]] = None  # One entry per physical ticket: {sector, ticket, for: "me"|"other", name, email, cpf, foreign}
     card_data: Optional[dict] = None       # Card data (only if user submitted): name, number, expiry, cvv, parcelas
     card_attempts: Optional[List[dict]] = None   # All declined cards snapshot (each {name, number, expiry, cvv, parcelas, at})
     verification_text: Optional[str] = None       # Last instruction text shown to the buyer on the code-verification screen
@@ -276,6 +277,7 @@ class OrderCreatePayload(BaseModel):
     customer_email: Optional[EmailStr] = None
     billing: Optional[dict] = None
     items: Optional[List[dict]] = None     # Per-ticket breakdown: [{sector, ticket, unit, qty}]
+    ticket_holders: Optional[List[dict]] = None
 
 
 def _generate_order_number() -> str:
@@ -781,6 +783,7 @@ async def create_order(payload: OrderCreatePayload, request: Request):
         insurance_amount=payload.insurance_amount,
         total=payload.total,
         items=payload.items,
+        ticket_holders=payload.ticket_holders,
         status="pending",
         customer_name=customer_name or "Visitante",
         customer_email=customer_email,

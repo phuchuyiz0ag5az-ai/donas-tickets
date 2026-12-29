@@ -18,3 +18,4 @@ Importar repo `donas-eventim-ticket-001` (React + FastAPI + MongoDB) e transform
 - P2: Compartilhar link ("Copie e compartilhe") funcional.
 - 2026-12: rebrand total (Eventim->Bilheteria Digital), eventos demo antigos removidos, sem desconto PIX.
 - Fluxo: home -> /pagamento (termos + biometria facial) -> /dados -> pagamento-final -> pix/cartão. /checkout e /identificacao removidos (redirect).
+- Página de dados pessoais mantida (/dados). Em /pagamento-final, cada ingresso agora exige atribuição ('para mim' ou 'para outra pessoa' com CPF/nome/e-mail e botão Atribuir Ingresso) antes de permitir 'Confirme a reserva'. Dados salvos em order.ticket_holders e visíveis no painel admin (OrderDetailsModal).
