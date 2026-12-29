@@ -186,7 +186,7 @@ html, body {
 #dr-insurance-row{font-size:16px!important}
 }
 </style>
-<link rel="stylesheet" href="/bd-theme.css"><link rel="stylesheet" href="/pagamento-cartao-layout.css?v=4"></head>
+<link rel="stylesheet" href="/bd-theme.css"><link rel="stylesheet" href="/pagamento-cartao-layout.css?v=5"></head>
  <!-- <body class="" id="Event"> -->
  <body class=accesible id=Event style=font-size:14px>
 <a href=#container class=skip-link>Skip to Main Content</a>
@@ -764,22 +764,53 @@ facebook" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA8AAAAcCAYAAAC+lOV
 })();
 </script>
 
-<script id="bd-pc-empty">
+<script id="bd-pc-summary">
 (function(){
-  function check(){
-    var items=[]; try{ var c=JSON.parse(localStorage.getItem('dr_cart')||'null'); items=(c&&c.items)||[]; }catch(e){}
-    var br=document.getElementById('checkoutSummary'); if(!br) return;
-    var has=items.some(function(i){return (i.qty||0)>0;});
-    br.classList.toggle('bd-empty', !has);
-    var box=document.getElementById('bd-empty-box');
-    if(!has && !box){
-      box=document.createElement('div'); box.id='bd-empty-box'; box.setAttribute('data-testid','pc-empty-summary');
-      box.innerHTML='<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#024DDF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v1a2 2 0 0 0 0 4v1a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-1a2 2 0 0 0 0-4z"/><path d="M13 7v10" stroke-dasharray="2 2"/></svg><b>Nenhum ingresso selecionado</b><span>Escolha seus ingressos para ver o resumo da compra aqui.</span><a href="/" target="_top" data-testid="pc-empty-cta">Escolher ingressos</a>';
-      var body=br.querySelector('.resume-body'); if(body) body.appendChild(box);
-    }
-    if(has && box) box.remove();
+  function fmt(n){ return 'R$ ' + (Math.round(n*100)/100).toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+  function esc(s){ var d=document.createElement('div'); d.textContent=s==null?'':String(s); return d.innerHTML; }
+  function getItems(){
+    try { var c=JSON.parse(localStorage.getItem('dr_cart')||'null'); var it=((c&&c.items)||[]).filter(function(i){return (i.qty||0)>0;}); if(it.length) return Promise.resolve(it); } catch(e){}
+    var id=null; try{ id=localStorage.getItem('dr_order_backend_id'); }catch(e){}
+    if(!id) return Promise.resolve([]);
+    var h={}; try{ h['X-Guest-Id']=localStorage.getItem('dr_guest_id')||''; var t=localStorage.getItem('dr_token'); if(t) h['Authorization']='Bearer '+t; }catch(e){}
+    return fetch(window.location.origin+'/api/orders/'+id,{headers:h}).then(function(r){return r.ok?r.json():null;}).then(function(o){
+      if(!o) return [];
+      if(Array.isArray(o.items)&&o.items.length) return o.items.filter(function(i){return (i.qty||0)>0;});
+      var q=o.qty||1; return [{sector:(o.sector_name||'').split(' - ')[0],ticket:(o.sector_name||'').split(' - ').slice(1).join(' - ')||'Ingresso',unit:(o.subtotal||0)/q,fee:(o.service_fee||0)/q,qty:q}];
+    }).catch(function(){return [];});
   }
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){setTimeout(check,50);}); else setTimeout(check,50);
-  window.addEventListener('load',function(){setTimeout(check,300);});
+  function render(items){
+    var br=document.getElementById('checkoutSummary'); if(!br) return;
+    var body=br.querySelector('.resume-body'); if(!body) return;
+    var old=document.getElementById('bd-sum'); if(old) old.remove();
+    br.classList.add('bd-custom');
+    var box=document.createElement('div'); box.id='bd-sum'; box.setAttribute('data-testid','pc-summary');
+    if(!items.length){
+      box.className='bd-sum-empty';
+      box.innerHTML='<b>Nenhum ingresso selecionado</b><span>Escolha seus ingressos para ver o resumo da compra aqui.</span><a href="/" target="_top" data-testid="pc-empty-cta">Escolher ingressos</a>';
+      br.classList.add('bd-empty'); body.appendChild(box); return;
+    }
+    br.classList.remove('bd-empty');
+    var qty=0,total=0,lines='';
+    items.forEach(function(it){
+      var uf=Math.round(((it.unit||0)+(it.fee||0))*100)/100, q=it.qty||0, sub=Math.round(uf*q*100)/100;
+      qty+=q; total+=sub;
+      var name=(it.sector?esc(it.sector)+' - ':'')+esc(it.ticket||'Ingresso');
+      lines+='<li data-testid="pc-sum-item"><div class="bd-l"><b>'+q+' x '+name+'</b><small>'+fmt(uf)+' por ingresso'+(it.day?' · '+esc(it.day):'')+'</small></div><div class="bd-r">'+fmt(sub)+'</div></li>';
+    });
+    var ins=null; try{ ins=JSON.parse(localStorage.getItem('dr_insurance')||'null'); }catch(e){}
+    var insV=(ins&&ins.selected)?(+ins.value||0):0; total+=insV;
+    var extra='';
+    if(insV>0) extra+='<li class="bd-x"><div class="bd-l"><b>Ingresso Seguro</b></div><div class="bd-r">'+fmt(insV)+'</div></li>';
+    extra+='<li class="bd-x"><div class="bd-l"><b>Acesso por biometria facial</b></div><div class="bd-r bd-free">Grátis</div></li>';
+    box.innerHTML='<p class="bd-sum-intro" data-testid="pc-sum-intro">Você está comprando <b>'+qty+(qty===1?' ingresso':' ingressos')+'</b> para <b>Flamengo x Palmeiras</b> (Supercopa Rei 2027), em <b>24/01/2027 · 16:00</b>, na Arena Mané Garrincha — Brasília/DF. Os valores já incluem a taxa de serviço.</p>'
+      +'<ul class="bd-sum-list">'+lines+extra+'</ul>'
+      +'<div class="bd-sum-total" data-testid="pc-sum-total"><span>Total a pagar</span><strong>'+fmt(total)+'</strong></div>'
+      +'<p class="bd-sum-note">Pagamento via Pix. Após a confirmação, seus ingressos são enviados por e-mail e ficam disponíveis em Meus pedidos. O acesso ao evento é feito por biometria facial.</p>';
+    body.appendChild(box);
+  }
+  function run(){ getItems().then(render); }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){setTimeout(run,50);}); else setTimeout(run,50);
+  window.addEventListener('load',function(){setTimeout(run,400);});
 })();
 </script>
