@@ -592,7 +592,7 @@ ul.insurance-options li .insurance-header strong{font-size:15px!important}
         feeRow.className = 'resume-item';
         feeRow.id = 'dr-service-fee-row';
         feeRow.setAttribute('data-testid','service-fee-row');
-        feeRow.innerHTML = '<div>Taxa de serviço (20%)</div><div class="price">' + fmtBRL(serviceFee) + '</div>';
+        feeRow.innerHTML = '<div>Taxa de serviço (15%)</div><div class="price">' + fmtBRL(serviceFee) + '</div>';
         var fi = rb.querySelector('.resume-item');
         if (fi && fi.nextSibling) rb.insertBefore(feeRow, fi.nextSibling); else rb.appendChild(feeRow);
       }

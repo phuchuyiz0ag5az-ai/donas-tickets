@@ -1341,7 +1341,7 @@ ITENS PROIBIDOS<br>
           poster: '/supercopa/poster.jpg',
           day: '24/01/2027 · 16:00',
           sector: r.getAttribute('data-ingresso-setor-nome') || '',
-          ticket: titleEl ? titleEl.textContent.trim() : 'Inteira',
+          ticket: titleEl ? titleEl.textContent.trim().split(' - ').pop() : 'INTEIRA',
           unit: parseFloat(r.getAttribute('data-ingresso-valor')||0),
           fee: parseFloat(r.getAttribute('data-ingresso-taxa')||0),
           qty: qty,
